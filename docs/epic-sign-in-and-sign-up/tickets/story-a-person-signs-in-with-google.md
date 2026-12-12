@@ -59,3 +59,4 @@ Verify: Sign in with Google as a new person, accept the terms and land in the ap
 
 - The owner creates the Google OAuth client and puts its keys in the environment settings, never in the repository or chat.
 - Extra check for high risk: try to take over an account by registering someone else's email before they use Google.
+- Someone can register another person's address first and leave it unconfirmed: Google sign-in must not keep that password or those sessions.
