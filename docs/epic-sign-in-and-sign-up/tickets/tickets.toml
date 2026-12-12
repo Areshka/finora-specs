@@ -1,0 +1,51 @@
+[[entry]]
+id = 1
+type = "story"
+title = "A new person signs up and confirms their email"
+description = "A person creates an account through the real API, confirms it with an emailed code and reaches the app; this lays the user model, sessions and email sending that later stories use. The owner approves the terms text."
+verify = "Sign up with a new email and no phone, read the code in the mail catcher, enter it and land in the app; the consent link opens the terms."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06", "REQ-07", "REQ-08", "REQ-09", "REQ-10"]
+invariants = ["INV-1", "INV-2"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A returning person signs in, stays signed in and signs out"
+description = "A person signs in, keeps a session across access token renewal and signs out, using the accounts and sessions from story 1."
+verify = "Sign in, stay signed in past 15 minutes, sign out; 5 wrong passwords pause sign-in."
+covers = ["REQ-11", "REQ-12", "REQ-13", "REQ-14", "REQ-15", "REQ-16"]
+invariants = ["INV-1", "INV-2"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A person recovers a forgotten password"
+description = "A person sets a new password with an emailed code, reusing the code rules from story 1; other sessions from story 2 end."
+verify = "Request recovery, enter the code, set a new password; the old password fails and a second browser is signed out."
+covers = ["REQ-07", "REQ-08", "REQ-09", "REQ-10", "REQ-17", "REQ-18", "REQ-19", "REQ-20"]
+invariants = ["INV-1", "INV-2"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A person signs in with Google"
+description = "A person creates an account or signs in with Google, using the accounts, sessions, terms page and password recovery from earlier stories. The owner creates the Google OAuth client."
+verify = "Sign in with Google as a new person, accept the terms and land in the app without a code; sign out and sign in again."
+covers = ["REQ-21", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-26", "REQ-27", "REQ-28"]
+invariants = ["INV-1", "INV-2"]
+after = [3]
+hitl = true
+risk = "high"
+refine = true
