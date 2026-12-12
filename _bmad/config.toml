@@ -1,0 +1,9 @@
+[core]
+project_name = "finora-specs"
+output_folder = "{project-root}/docs"
+
+[modules.core-tools]
+design_system = "{project-root}/../finora-frontend/src/shared/styles"
+
+[modules.method]
+repo_topology = "polyrepo"
