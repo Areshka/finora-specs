@@ -51,3 +51,7 @@ Verify: Request recovery, enter the code, set a new password; the old password f
 - parent — {project-root}/docs/epic-sign-in-and-sign-up/epic-sign-in-and-sign-up.md, section Requirements
 - API contract — {project-root}/../finora-backend/openapi.json, `/api/v1/auth/*`
 - web screens — {project-root}/../finora-frontend/app/[locale]/(app)/(auth)
+
+## Notes
+
+- Someone can register another person's address first and leave it unconfirmed: recovery must replace the password and end every existing session.

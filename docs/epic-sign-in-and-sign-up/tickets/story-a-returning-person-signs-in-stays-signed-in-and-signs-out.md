@@ -56,3 +56,4 @@ Verify: Sign in, stay signed in past 15 minutes, sign out; 5 wrong passwords pau
 
 - The contract gains a sign-out route.
 - Until this story lands, a person with an unconfirmed email whose 15-minute token expired is stuck: sign-in must take them to email confirmation and refresh must keep them there.
+- Cap email-code attempts per account and day: with sign-in, 5 guesses per new code every minute gives about 0.8% a day of guessing a 6-digit code.
