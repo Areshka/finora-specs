@@ -5,3 +5,7 @@
 - source_plan: `docs/epic-sign-in-and-sign-up/tickets/story-a-returning-person-signs-in-stays-signed-in-and-signs-out-plan.md`
   summary: Update `finora-frontend/.agents/skills/fe-api/references/auth.md` for session renewal, polling and server sign-out.
   evidence: It still says an expired token tries `refreshJWTToken` (TODO implementation); that function is gone.
+
+- source_plan: `docs/epic-sign-in-and-sign-up/tickets/story-a-person-recovers-a-forgotten-password-plan.md`
+  summary: Show a message when a new password is longer than 50 characters, on sign-up and on password reset.
+  evidence: Both forms use `z.string().max(50)` without a message and no `FormMessage` under the password field, so submit is blocked while every hint is green.
