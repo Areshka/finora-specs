@@ -1,0 +1,38 @@
+[[entry]]
+id = 1
+type = "story"
+title = "A person imports a bank statement"
+description = "A person uploads a PrivatBank statement, sets the categories Finora could not suggest and sees the month's operations. The owner checks the result with a real statement."
+verify = "Upload a statement with several cards, set the missing categories, confirm and see the month; uploading it again adds nothing."
+covers = ["REQ-01", "REQ-06", "REQ-10", "REQ-11", "REQ-12", "REQ-13", "REQ-14", "REQ-15", "REQ-16", "REQ-17", "REQ-20", "REQ-23"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A person corrects operations and categories"
+description = "A person adds, edits and deletes operations by hand, manages categories and undoes an import."
+verify = "On a phone, add a cash expense, edit it, delete a used category by moving its operations, and cancel an import."
+covers = ["REQ-03", "REQ-04", "REQ-05", "REQ-07", "REQ-08", "REQ-09", "REQ-18", "REQ-19"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "A person reads the month on a dashboard"
+description = "A person sees the month's totals, categories and comparison, marks refunds, moves an income to another month and finds operations."
+verify = "Open the home page signed in, mark a refund, move a salary to the next month and check every total against the list."
+covers = ["REQ-02", "REQ-21", "REQ-22", "REQ-24", "REQ-25", "REQ-26", "REQ-27", "REQ-28", "REQ-29", "REQ-30"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
