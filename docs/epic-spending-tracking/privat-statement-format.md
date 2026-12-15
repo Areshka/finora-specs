@@ -20,6 +20,10 @@ Observed in two exports from November 2026. No real operations are stored here; 
 | `Залишок на кінець періоду` | balance |
 | `Валюта залишку` | `UAH` |
 
+## Payee in the description
+
+Some payments, utilities among them, read `<payee>. Коментар: <free text>`, for example `ТОВ Приклад. Коментар: Oplata za posluhy o/r 000000`. The part before `. Коментар:` names the payee; the comment holds personal data and can change. A payment by requisites can have a generic payee such as `Комунальні платежі`.
+
 ## Own-card transfers
 
 Both sides appear when both cards are in the file.

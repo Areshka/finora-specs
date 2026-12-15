@@ -21,7 +21,7 @@ A person uploads a PrivatBank statement, sets the categories Finora could not su
 
 - **REQ-01 — Guest:** IF a guest opens a finance page, THEN the web app shall redirect the guest to sign-in.
 - **REQ-06 — Starting categories:** WHEN an account first uses finance pages, Finora shall give it the starting categories.
-- **REQ-10 — Upload:** WHEN a person uploads a PrivatBank statement with any number of cards, Finora shall list its operations.
+- **REQ-10 — Upload:** WHEN a person uploads a PrivatBank statement with any number of cards, Finora shall list its operations, 25 to a page.
 - **REQ-11 — Wrong file:** IF the file is not a PrivatBank statement, THEN Finora shall reject it and save nothing.
 - **REQ-12 — Confirm:** WHEN a person confirms the review, Finora shall save the listed operations.
 - **REQ-13 — No duplicates:** IF an uploaded operation was imported before, THEN Finora shall not save it again.
@@ -30,7 +30,7 @@ A person uploads a PrivatBank statement, sets the categories Finora could not su
 - **REQ-16 — Missing category:** IF an expense has no category, THEN Finora shall require one before saving.
 - **REQ-17 — Memory:** WHEN a person corrects a suggested category, Finora shall suggest the corrected one for that payee next time.
 - **REQ-20 — Cash withdrawal:** Finora shall count a cash withdrawal as an expense.
-- **REQ-23 — List:** WHEN a person selects a calendar month, Finora shall list that month's operations.
+- **REQ-23 — List:** WHEN a person selects a calendar month, Finora shall list that month's operations, 25 to a page, and show the month's total income and total expenses over all its operations.
 
 ## Invariants & Boundaries
 
@@ -51,6 +51,7 @@ A person uploads a PrivatBank statement, sets the categories Finora could not su
 | REQ-17 | Correct a category, then import the same payee again | The corrected category is suggested | API test |
 | REQ-20 | Cash withdrawal in the file | Listed as an expense | API test |
 | REQ-23 | Operations from two months | Each month lists only its own | API test |
+| REQ-10, REQ-23 | A statement, and a month, of 60 operations | Pages of 25, 25 and 10; the month's totals cover all 60; confirming the review still saves all 60 | API test, browser test |
 | INV-1 | A second account asks for the first account's operations | Nothing is returned | API test |
 | INV-2, INV-3, INV-4 | Repeat in English on a phone-sized screen; read the logs | Translated, usable, no amounts, descriptions or card numbers in logs | Browser test |
 
