@@ -1,5 +1,5 @@
 ---
-title: 'Фронтенд: ручні операції, категорії, питання про збіг і список імпортів'
+title: 'Frontend: manual operations, categories, the match question and the list of imports'
 type: feature
 ticket: '2'
 repo: finora-frontend
@@ -7,7 +7,7 @@ after: story-a-person-corrects-operations-and-categories-backend-plan.md
 created: '2026-12-15'
 status: built
 baseline_revision: cb9e0ea8b7c014ea6dcec987ce42e3a80498cd99
-translated: false
+translated: true
 route: full
 route_source: auto
 risk: medium
@@ -22,102 +22,104 @@ context:
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
-## Намір
+## Intent
 
-**Зачіпає:** REQ-03, REQ-04, REQ-05, REQ-07, REQ-08, REQ-09, REQ-18, REQ-19, INV-2, INV-3.
+**Touches:** REQ-03, REQ-04, REQ-05, REQ-07, REQ-08, REQ-09, REQ-18, REQ-19, INV-2, INV-3.
 
-**Проблема:** у вебзастосунку немає ні додавання, зміни й видалення операцій, ні керування категоріями, ні питання про збіг із ручною операцією, ні скасування імпорту.
+**Problem:** the web app has no adding, changing and deleting of operations, no management of categories, no question about a match with a manual operation and no cancelling of an import.
 
-**Підхід:** за затвердженою архітектурою. Читання лишається серверним у `page.tsx` без `useQuery`; дії — `useMutation` і `router.refresh()`. Нові сторінки «Категорії» й «Імпорти», форма й меню в рядках списку місяця, питання про збіг у перегляді імпорту. Будується від `openapi.json` бекенду.
+**Approach:** by the approved architecture. Reading stays on the server in `page.tsx` without `useQuery`; actions are `useMutation` and `router.refresh()`. New pages "Categories" and "Imports", a form and a menu in the rows of the month list, the match question in the import review. Built from the backend's `openapi.json`.
 
-## Межі
+## Limits
 
-**Завжди:** серверне читання, дані пропсами; `'use client'` якомога нижче; `FormattedMessage` за замовчуванням. Тексти uk і en; назви категорій не перекладаються. Без горизонтальної прокрутки на телефоні (INV-3). Видалення й скасування — лише після підтвердження. Відповідь на збіг обов'язкова до збереження.
+**Always:** reading on the server, data as props; `'use client'` as low as possible; `FormattedMessage` by default. Texts in uk and en; category names are not translated. No horizontal scroll on a phone (INV-3). Deleting and cancelling only after a confirmation. The answer to a match is required before saving.
 
-**Ніколи:** `useQuery` для читання; стор; зміни API; перейменування й порядок категорій; пошук і фільтри.
+**Never:** `useQuery` for reading; a store; API changes; renaming and ordering categories; search and filters.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Очікувано |
+| ID | Scenario | Expected |
 |----|----------|-----------|
-| REQ-03 | «Додати операцію»: витрата з категорією; дохід без категорії | Операція в списку свого місяця |
-| REQ-03 | Витрата без категорії; сума `0` | Помилка біля поля, нічого не збережено |
-| REQ-04 | «Змінити» ручну й імпортовану | Список показує нові значення |
-| REQ-04 | Переказ | Тип недоступний для зміни; дата, сума, опис — доступні |
-| REQ-05 | «Видалити» → підтвердити; скасувати діалог | Операція зникає; без підтвердження нічого |
-| REQ-05 | Видалити останню операцію сторінки | Показано попередню сторінку |
-| REQ-07 | Додати категорію; дубль | З'являється; повідомлення про дубль |
-| REQ-08, REQ-09 | Видалити порожню; видалити використану | Зникає; діалог просить іншу категорію й показує кількість операцій |
-| REQ-18 | Перегляд з рядком-збігом | Показано ручну операцію й питання «Так / Ні»; без відповіді збереження зупинено, відкрито сторінку першого такого рядка |
-| REQ-18 | «Так» / «Ні» | Лишається одна / дві операції |
-| REQ-19 | Сторінка імпортів: скасувати | Підтвердження; імпорт зникає зі списку, його операцій немає в місяці |
-| INV-2, INV-3 | Англійська на вузькому екрані | Переклад, без горизонтальної прокрутки |
+| REQ-03 | "Add an operation": an expense with a category; an income without one | The operation in the list of its month |
+| REQ-03 | An expense without a category; amount `0` | An error next to the field, nothing saved |
+| REQ-04 | "Change" a manual and an imported one | The list shows the new values |
+| REQ-04 | A transfer | The type cannot be changed; date, amount, description can |
+| REQ-05 | "Delete" → confirm; cancel the dialog | The operation disappears; without a confirmation nothing |
+| REQ-05 | Delete the last operation of a page | The previous page is shown |
+| REQ-07 | Add a category; a duplicate | It appears; a message about the duplicate |
+| REQ-08, REQ-09 | Delete an empty one; delete a used one | It disappears; the dialog asks for another category and shows the number of operations |
+| REQ-18 | A review with a matching row | The manual operation and the question "Yes / No" are shown; without an answer saving is stopped and the page of the first such row opens |
+| REQ-18 | "Yes" / "No" | One / two operations stay |
+| REQ-19 | The imports page: cancel | A confirmation; the import disappears from the list, its operations are not in the month |
+| INV-2, INV-3 | English on a narrow screen | Translated, no horizontal scroll |
 
 </frozen-after-approval>
 
 ## Code Map
 
-Frontend `../finora-frontend` (нова гілка від `origin/develop`; `next-env.d.ts` змінений власником — не чіпати):
-- `src/shared/services/api/api-types.ts` — лише `pnpm generate:api-types` із нового `openapi.json`
-- `app/[locale]/(app)/(finance)/` — нові `categories/page.tsx` (+`loading.tsx`) і `imports/page.tsx` (+`loading.tsx`); зразок — `operations/page.tsx`
-- `src/entities/{operation,category}` — типи й виклики API; новий `entities/import`
-- `src/features/` — нові `manage-operation` (форма, меню, видалення), `manage-category`, `cancel-import`; змінюється `import-statement` (питання про збіг, `sameAsOperationId`, відповіді за номером у повному списку)
-- `src/views/operations`, нові `views/categories`, `views/imports`
-- `src/widgets/layouts/main/config/navigation.ts` — «Категорії», «Імпорти»
-- `src/shared/components/ui/` — перевірити наявні шторку/діалог, форму, меню; `sheet.tsx`
-- `src/application/locales/` — uk і en; `e2e/tests/` — нові сценарії поряд із `import.spec.ts`, `e2e/helpers/statement.ts`; навички `fe-architecture`, `fe-api`, `fe-intl`, `fe-ui-styling`
+Frontend `../finora-frontend` (a new branch from `origin/develop`; `next-env.d.ts` is changed by the owner — do not touch):
+- `src/shared/services/api/api-types.ts` — only `pnpm generate:api-types` from the new `openapi.json`
+- `app/[locale]/(app)/(finance)/` — new `categories/page.tsx` (+`loading.tsx`) and `imports/page.tsx` (+`loading.tsx`); the model is `operations/page.tsx`
+- `src/entities/{operation,category}` — types and API calls; a new `entities/import`
+- `src/features/` — new `manage-operation` (form, menu, deleting), `manage-category`, `cancel-import`; `import-statement` changes (the match question, `sameAsOperationId`, answers by the number in the full list)
+- `src/views/operations`, new `views/categories`, `views/imports`
+- `src/widgets/layouts/main/config/navigation.ts` — "Categories", "Imports"
+- `src/shared/components/ui/` — check the existing sheet/dialog, form, menu; `sheet.tsx`
+- `src/application/locales/` — uk and en; `e2e/tests/` — new scenarios beside `import.spec.ts`, `e2e/helpers/statement.ts`; the skills `fe-architecture`, `fe-api`, `fe-intl`, `fe-ui-styling`
 
-## Завдання
+## Tasks
 
 - [x] `api-types.ts` — `pnpm generate:api-types`
-- [x] `entities` — типи й виклики API (операції, категорії, імпорти)
-- [x] `features/manage-operation` — форма додавання й зміни (шторка на телефоні, діалог на комп'ютері), меню «Змінити» / «Видалити», діалог підтвердження; `useMutation` і `router.refresh()`
-- [x] `views/operations` — кнопка «Додати операцію» й меню в рядках
-- [x] `categories/page.tsx` і `views/categories` — список, додавання, видалення; діалог вибору іншої категорії з кількістю операцій
-- [x] `imports/page.tsx` і `views/imports` — список і «Скасувати» з підтвердженням
-- [x] `features/import-statement` — `possibleMatch`, питання «Так / Ні», відповіді за номером у повному списку, зупинка збереження з переходом на сторінку першого рядка без відповіді, `sameAsOperationId`
-- [x] Навігація, `locales` (uk і en), помилки API (409, 422) біля поля або діалогом
-- [x] e2e: рядки матриці; виписка з рядком-збігом (вигадана); обидві мови, телефон; наявні тести сторі 1 проходять
+- [x] `entities` — types and API calls (operations, categories, imports)
+- [x] `features/manage-operation` — the add and change form (a sheet on a phone, a dialog on a computer), the menu "Change" / "Delete", a confirmation dialog; `useMutation` and `router.refresh()`
+- [x] `views/operations` — the button "Add an operation" and the menu in the rows
+- [x] `categories/page.tsx` and `views/categories` — list, adding, deleting; a dialog to choose another category with the number of operations
+- [x] `imports/page.tsx` and `views/imports` — the list and "Cancel" with a confirmation
+- [x] `features/import-statement` — `possibleMatch`, the question "Yes / No", answers by the number in the full list, stopping the save with a jump to the page of the first row without an answer, `sameAsOperationId`
+- [x] Navigation, `locales` (uk and en), API errors (409, 422) next to the field or in a dialog
+- [x] e2e: the rows of the matrix; a statement with a matching row (made up); both languages, a phone; the existing tests of story 1 pass
 
-**Критерії приймання:**
+**Acceptance criteria:**
 - REQ-03: WHEN a person submits a valid expense, the web app shall show it in the list of its month.
 - REQ-09: WHEN a person deletes a category that has operations, the web app shall ask for another category and show how many operations move.
 - REQ-18: WHEN an uploaded row matches a manual operation, the web app shall ask whether they are the same and stop saving until it is answered.
 - REQ-19: WHEN a person confirms cancelling an import, the web app shall remove it from the list and its operations from the month.
 - INV-3: WHILE the screen is phone-sized, every new page, form and dialog shall work without horizontal page scroll.
 
-## Нотатки реалізації
+## Implementation Notes
 
-Після рев'ю додано за проханням власника (поза початковим планом; поведінка записана в сторі й архітектурі):
-- Поле дати в формі операції — `shared/components/ui/date-picker.tsx` (Popover + shared Calendar) зі story, замість `type="date"`.
-- Успішні тостери: додати/змінити/видалити операцію, додати/видалити категорію, скасувати імпорт.
-- Картка «Різниця» місяця в `views/operations`.
-- Вибір місяця й року в `month-switcher.tsx` (попап із двома `Select`).
-- Іконка категорії (зміни в сторі й архітектурі схвалено): вибір у формі додавання (`ToggleGroup`), `getCategoryIcon` бере `icon` з API або підбирає за назвою; іконки на сторінці категорій і в бейджі операції; `api-types.ts` перегенеровано; e2e на іконку.
-- Сесія з сервера в `SessionProvider`, кольори карток, списку й категорій, оновлені скелетони — за проханням власника.
+Added after the review at the owner's request (beyond the original plan; the behaviour is written in the story and the architecture):
+- The date field of the operation form is `shared/components/ui/date-picker.tsx` (Popover + the shared Calendar) with a story, instead of `type="date"`.
+- Success toasts: add/change/delete an operation, add/delete a category, cancel an import.
+- The "Difference" card of the month in `views/operations`.
+- Choosing a month and a year in `month-switcher.tsx` (a popover with two `Select`s).
+- The category icon (the changes to the story and the architecture are approved): a choice in the add form (`ToggleGroup`, part of the set behind "Show more"), `getCategoryIcon` takes `icon` from the API or picks by name; icons on the categories page and in the operation badge; `api-types.ts` regenerated; an e2e test for the icon.
+- The session from the server in `SessionProvider`, the colours of the cards, the list and the categories, updated skeletons — at the owner's request.
+- Built on the branch `feat/correct-operations-and-categories` (from `origin/develop`, `cb9e0ea`), committed as `ec95465`.
+- The full `pnpm e2e` on chromium and mobile-chrome: 95 passed, 22 skipped (Google), 3 failed — the known old ones on mobile-chrome.
 
-## Журнал змін плану
+## Plan Change Log
 
-## Журнал рев'ю
+## Review Log
 
 ## Review Triage Log
 
-| Знахідка | Вердикт | Маршрут | Доказ |
+| Finding | Verdict | Route | Evidence |
 |---|---|---|---|
-| Усі «Так» → кнопка збереження вимкнена | high | patch (виправлено) | `disabled={!added}` не враховував рядки зі «Так»; тепер `toSave` |
-| Фокус на «Так» після «Ні» без категорії | medium | patch (виправлено) | фокус на `match-yes` лише без відповіді |
-| `maxLength` 600 проти 500 | low | patch (виправлено) | змінено на 500 |
-| Відповідь стирає позначку рядка | low | відхилено | `save()` позначає знову; лише UX |
-| Помилки видалення/скасування не перекладені, 404 лишає застарілий список | medium | defer | дефолтний `handleApiError`; окрема зміна |
-| Розбір кількості з англійського тексту 409; порожній вибір при єдиній категорії | medium | defer | працює з поточним бекендом; потрібен код помилки в API |
-| Дата імпорту без `timeZone` на сервері | low | defer | перевірити потребу |
-| Remount форми через `useBreakpoint` | maybe-false | відхилено | форма монтується лише відкритою; e2e проходить |
-| `MonthSwitcher` перенесено | low | відхилено | косметика |
+| All answers "Yes" → the save button is disabled | high | patch (fixed) | `disabled={!added}` did not count the rows with "Yes"; now `toSave` |
+| Focus on "Yes" after "No" without a category | medium | patch (fixed) | focus on `match-yes` only without an answer |
+| `maxLength` 600 against 500 | low | patch (fixed) | changed to 500 |
+| An answer erases the row's mark | low | rejected | `save()` marks it again; only UX |
+| Errors of deleting/cancelling are not translated, a 404 leaves a stale list | medium | defer | the default `handleApiError`; a separate change |
+| The count is parsed from the English text of the 409; an empty choice with a single category | medium | defer | works with the current backend; needs an error code in the API |
+| The import date without `timeZone` on the server | low | defer | check whether it is needed |
+| A remount of the form because of `useBreakpoint` | maybe-false | rejected | the form is mounted only when open; e2e passes |
+| `MonthSwitcher` moved | low | rejected | cosmetic |
 
-## Перевірка
+## Verification
 
-**Команди:**
-- frontend `pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm e2e` — очікувано: проходить (три відомі старі падіння mobile-chrome: language, recovery, sign-in; на чистому `develop` вони теж падають)
+**Commands:**
+- frontend `pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm e2e` — expected: passes (three known old mobile-chrome failures: language, recovery, sign-in; they fail on a clean `develop` too)
 
-**Ручні перевірки:**
-- Немає; перевірка на справжній виписці лишається в сторі 1. Порти 3000, 3001, 5432, 6379 зайняті іншим: збірку й e2e робити в копії репозиторіїв на тимчасових контейнерах.
+**Manual checks:**
+- None; the check on a real statement stays in story 1. Ports 3000, 3001, 5432, 6379 are taken by something else: do the build and e2e in a copy of the repositories on temporary containers.

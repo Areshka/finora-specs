@@ -9,18 +9,18 @@ after: [1]
 refined: true
 hitl: false
 risk: medium
-translated: false
+translated: true
 ---
 
 # A person corrects operations and categories
 
-## Опис
+## Description
 
-Людина вручну додає, змінює й видаляє операції, керує категоріями та скасовує імпорт. Імпорт і список місяця зі сторі 1 лишаються як є.
+A person adds, changes and deletes operations by hand, manages categories and cancels an import. The import and the month list from story 1 stay as they are.
 
-## Вимоги
+## Requirements
 
-Формулювання вимог — з епіку, англійською; решта документа українською.
+The wording of the requirements comes from the epic.
 
 - **REQ-03 — Manual entry:** WHEN a person submits a date, amount and, for an expense, a category, Finora shall save the operation.
 - **REQ-04 — Edit:** WHEN a person saves changes to an operation, Finora shall replace that operation's values.
@@ -31,81 +31,81 @@ translated: false
 - **REQ-18 — Manual match:** IF an uploaded operation matches a manual one, THEN Finora shall ask whether they are the same.
 - **REQ-19 — Cancel import:** WHEN a person cancels an import, Finora shall remove every operation saved by that import.
 
-## Рішення власника (2026-12-15)
+## Owner decisions (2026-12-15)
 
-1. **Скасування імпорту:** сторінка «Імпорти» зі списком (дата, кількість операцій) і кнопкою «Скасувати» з підтвердженням; скасувати можна будь-який імпорт.
-2. **Збіг із ручною операцією (REQ-18):** відповідь «та сама» лишає ручну операцію з її категорією й описом, а рядок виписки не зберігається. Відповідь «різні» зберігає обидві.
-3. **Редагування:** в операції, яку створив імпорт, можна міняти все (дату, суму, тип, категорію, опис). Ключ дублікатів лишається, тож повторне завантаження її не дублює.
-4. **Видалення:** видалена імпортована операція не повертається, коли та сама виписка завантажена знову.
+1. **Cancelling an import:** an "Imports" page with a list (date, number of operations) and a "Cancel" button with a confirmation; any import can be cancelled.
+2. **Match with a manual operation (REQ-18):** the answer "same" keeps the manual operation with its category and description, and the statement row is not saved. The answer "different" saves both.
+3. **Editing:** in an operation that an import created, everything can be changed (date, amount, type, category, description). The duplicate key stays, so uploading the statement again does not duplicate it.
+4. **Deleting:** a deleted imported operation does not come back when the same statement is uploaded again.
 
-## Правила
+## Rules
 
-- **Ручна операція:** дата (без часу), сума більша за нуль, тип «витрата» або «дохід», опис необов'язковий. Категорія обов'язкова лише для витрати; дохід її не має (епік).
-- **Зміна типу:** витрата ↔ дохід вільно; при переході в дохід категорія очищується, при переході у витрату вона обов'язкова. Переказ між власними картками лишається переказом: ні він не стає витратою чи доходом, ні навпаки; в ньому можна змінювати дату, суму й опис.
-- **Збіг із ручною:** збігом є ручна операція того самого типу й тієї самої суми, дата якої відрізняється від дати рядка не більше ніж на два дні. Одна ручна операція відповідає не більше ніж одному рядку виписки; переказів збіг не стосується.
-- **Іконка категорії:** при додаванні категорії можна обрати іконку з фіксованого набору (той самий, що Finora підбирає за назвою: кошик, авто, дім, подарунок тощо, і нейтральний «ярличок»). Не обрано — іконка підбирається за назвою, як і для початкових категорій. Іконка показується на сторінці категорій і біля категорії операції. Змінити іконку наявної категорії не можна (як і назву). Колір не обирається.
-- **Видалення категорії:** без операцій — одразу; з операціями — потрібна інша категорія, до якої операції переходять. Запам'ятані категорії отримувачів, що вказували на видалену, переходять на ту саму.
-- **Різниця місяця:** під доходами й витратами місяця показується їхня різниця: дохід мінус витрати за весь місяць, не лише за сторінку. Додатна — зі знаком «+» і зеленим, від'ємна — зі знаком «−» і червоним, нуль — без знака й кольору. Знак є завжди, колір його лише підкреслює (INV-3). Змінюється разом із сумами після додавання, зміни чи видалення операції.
-- **Вибір місяця:** на сторінці операцій назва місяця відкриває вибір місяця й року (2000–2100); вибір переходить на цей місяць, перша сторінка. Стрілки «попередній / наступний» лишаються.
-- **Скасування імпорту:** прибирає всі операції цього імпорту, у тому числі змінені після імпорту. Ручні операції лишаються. Операції, видалені окремо до скасування, повторним завантаженням не повертаються (рішення 4).
+- **Manual operation:** a date (no time), an amount greater than zero, a type "expense" or "income", an optional description. A category is required for an expense only; an income has none (epic).
+- **Changing the type:** expense ↔ income freely; moving to income clears the category, moving to expense makes it required. A transfer between own cards stays a transfer: it does not become an expense or an income, nor the other way round; its date, amount and description can be changed.
+- **Match with a manual one:** a match is a manual operation of the same type and the same amount whose date differs from the row's date by no more than two days. One manual operation matches at most one statement row; transfers are not matched.
+- **Category icon:** when adding a category, an icon can be chosen from a fixed set (the same one Finora picks by name: a cart, a car, a home, a gift and so on, and a neutral "tag"). If none is chosen, the icon is picked by name, as for the starting categories. The icon is shown on the categories page and next to the category of an operation. The icon of an existing category cannot be changed (nor can its name). The colour is not chosen.
+- **Deleting a category:** without operations — at once; with operations — another category is required, and the operations move to it. Remembered payee categories that pointed to the deleted one move to the same category.
+- **Difference of the month:** under the month's income and expenses their difference is shown: income minus expenses for the whole month, not only for the page. A positive one has a "+" sign and is green, a negative one has a "−" sign and is red, zero has no sign and no colour. The sign is always there, the colour only underlines it (INV-3). It changes together with the totals after an operation is added, changed or deleted.
+- **Choosing a month:** on the operations page the name of the month opens a choice of month and year (2000–2100); the choice goes to that month, first page. The "previous / next" arrows stay.
+- **Cancelling an import:** removes all operations of that import, including those changed after the import. Manual operations stay. Operations deleted separately before the cancelling do not come back when the statement is uploaded again (decision 4).
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Вхід | Очікувано |
-|----|----------|------|-----------|
-| REQ-03 | Готівкова витрата | Дата, сума, категорія | Операція у своєму місяці |
-| REQ-03 | Дохід | Дата, сума, без категорії | Збережено |
-| REQ-03 | Витрата без категорії | Категорії немає | Відмова, нічого не збережено |
-| REQ-03 | Сума нуль або від'ємна | `0`, `-5` | Відмова |
-| REQ-04 | Зміна ручної операції | Нові значення | Список показує нові |
-| REQ-04 | Зміна імпортованої | Інша дата й сума | Збережено; повторне завантаження виписки її не дублює |
-| REQ-04 | Витрата → дохід | Змінити тип | Категорія очищена |
-| REQ-04 | Дохід → витрата без категорії | Змінити тип | Відмова |
-| REQ-04 | Зміна дати в інший місяць | Нова дата | Операція переходить у той місяць |
-| REQ-04 | Переказ | Спроба змінити тип | Відмова; дату, суму й опис змінити можна |
-| REQ-05 | Видалення | Підтвердити | Операції немає |
-| REQ-05 | Видалення імпортованої, повторне завантаження | Та сама виписка | Операція не повертається |
-| REQ-05 | Остання операція сторінки | Видалити її | Показується попередня сторінка |
-| REQ-07 | Нова категорія | Нова назва | З'являється серед вибору |
-| REQ-07 | Назва вже є | Така сама, без урахування регістру й пробілів | Відмова |
-| REQ-07 | Порожня або задовга назва | Порожньо; понад 100 символів | Відмова |
-| REQ-07 | Нова категорія з іконкою | Назва й обрана іконка | Категорія з цією іконкою на сторінці категорій і біля операцій |
-| REQ-07 | Нова категорія без іконки | Назва «Тварини» без вибору | Іконка за назвою |
-| REQ-07 | Невідома іконка | Значення поза набором (запит напряму) | Відмова, нічого не збережено |
-| REQ-08 | Видалення порожньої категорії | Підтвердити | Зникає з вибору |
-| REQ-09 | Видалення використаної | Без заміни | Відмова; повідомлено, скільки в ній операцій |
-| REQ-09 | Видалення використаної | З іншою категорією | Операції й запам'ятані отримувачі переходять; категорія зникає |
-| REQ-09 | Заміна — сама вона або чужа | Та сама категорія; категорія іншого акаунта | Відмова |
-| REQ-18 | Збіг | Ручна витрата й рядок виписки того ж типу й суми, 2 дні різниці | Запитує, чи це те саме |
-| REQ-18 | «Та сама» | Підтвердити | Лишається одна операція (ручна); повторне завантаження знову не питає |
-| REQ-18 | «Різні» | Підтвердити | Лишаються дві |
-| REQ-18 | Різниця три дні або інша сума | Інші значення | Не питає |
-| REQ-18 | Дві ручні й один рядок | Обидві підходять | Питає про одну; друга лишається вільною для іншого рядка |
-| REQ-19 | Скасування одного з двох імпортів | Підтвердити | Зникають лише його операції; ручні лишаються |
-| REQ-19 | Скасування, потім повторне завантаження тієї ж виписки | Та сама виписка | Операції з'являються знову |
-| REQ-19 | Список імпортів | Відкрити сторінку | Дата й кількість операцій кожного; скасований зникає |
-| REQ-03, REQ-05 | Різниця місяця | Доходи 1000, витрати 400; потім 400 і 1000; потім рівні | «+600,00 ₴» зеленим; «−600,00 ₴» червоним; «0,00 ₴» без кольору |
-| REQ-03 | Вибір місяця | Обрати інші місяць і рік у списку | Відкривається цей місяць, його операції й суми |
-| INV-1 | Другий акаунт | Змінює, видаляє операцію, категорію чи імпорт за ідентифікаторами першого | Відмова; нічого не змінилося |
-| INV-2, INV-3, INV-4 | Англійська на телефоні; логи | Пройти шляхи | Перекладено, зручно, у логах немає сум, описів і номерів карток |
+| ID | Scenario | Input | Expected |
+|----|----------|-------|----------|
+| REQ-03 | A cash expense | Date, amount, category | The operation in its month |
+| REQ-03 | An income | Date, amount, no category | Saved |
+| REQ-03 | An expense without a category | No category | Refused, nothing saved |
+| REQ-03 | Amount zero or negative | `0`, `-5` | Refused |
+| REQ-04 | Changing a manual operation | New values | The list shows the new ones |
+| REQ-04 | Changing an imported one | Another date and amount | Saved; uploading the statement again does not duplicate it |
+| REQ-04 | Expense → income | Change the type | The category is cleared |
+| REQ-04 | Income → expense without a category | Change the type | Refused |
+| REQ-04 | Changing the date to another month | A new date | The operation moves to that month |
+| REQ-04 | A transfer | Trying to change the type | Refused; date, amount and description can be changed |
+| REQ-05 | Deleting | Confirm | The operation is gone |
+| REQ-05 | Deleting an imported one, uploading again | The same statement | The operation does not come back |
+| REQ-05 | The last operation of a page | Delete it | The previous page is shown |
+| REQ-07 | A new category | A new name | Appears among the choices |
+| REQ-07 | The name exists | The same, ignoring case and spaces | Refused |
+| REQ-07 | An empty or too long name | Empty; over 100 characters | Refused |
+| REQ-07 | A new category with an icon | A name and a chosen icon | The category with this icon on the categories page and next to operations |
+| REQ-07 | A new category without an icon | The name "Тварини" (Pets) with no choice | The icon by name |
+| REQ-07 | An unknown icon | A value outside the set (a direct request) | Refused, nothing saved |
+| REQ-08 | Deleting an empty category | Confirm | Gone from the choices |
+| REQ-09 | Deleting a used one | Without a replacement | Refused; says how many operations it has |
+| REQ-09 | Deleting a used one | With another category | The operations and remembered payees move; the category is gone |
+| REQ-09 | The replacement is itself or foreign | The same category; a category of another account | Refused |
+| REQ-18 | A match | A manual expense and a statement row of the same type and amount, 2 days apart | Asks whether it is the same |
+| REQ-18 | "Same" | Confirm | One operation (the manual one) stays; uploading again does not ask again |
+| REQ-18 | "Different" | Confirm | Two stay |
+| REQ-18 | Three days apart or another amount | Other values | Does not ask |
+| REQ-18 | Two manual ones and one row | Both fit | Asks about one; the other stays free for another row |
+| REQ-19 | Cancelling one of two imports | Confirm | Only its operations disappear; manual ones stay |
+| REQ-19 | Cancelling, then uploading the same statement again | The same statement | The operations appear again |
+| REQ-19 | The list of imports | Open the page | The date and the number of operations of each; a cancelled one disappears |
+| REQ-03, REQ-05 | Difference of the month | Income 1000, expenses 400; then 400 and 1000; then equal | "+600,00 ₴" in green; "−600,00 ₴" in red; "0,00 ₴" with no colour |
+| REQ-03 | Choosing a month | Pick another month and year from the list | That month opens, with its operations and totals |
+| INV-1 | A second account | Changes or deletes an operation, a category or an import by the identifiers of the first | Refused; nothing changed |
+| INV-2, INV-3, INV-4 | English on a phone; logs | Go through the paths | Translated, comfortable, the logs have no amounts, descriptions or card numbers |
 
-## Межі та інваріанти
+## Limits and invariants
 
-- Обов'язкові інваріанти: `INV-1` (лише власні дані), `INV-2` (дві мови), `INV-3` (телефон і комп'ютер), `INV-4` (немає фінансових даних у логах).
-- Не змінювати: імпорт виписки й список місяця зі сторі 1, окрім місць, названих тут.
-- Не входить: перейменування категорій, їх порядок, пакетне видалення, відновлення видаленого, пошук і фільтри (сторі 3).
+- Mandatory invariants: `INV-1` (own data only), `INV-2` (two languages), `INV-3` (phone and computer), `INV-4` (no financial data in logs).
+- Do not change: the statement import and the month list from story 1, except the places named here.
+- Out of scope: renaming categories, their order, batch deletion, restoring the deleted, search and filters (story 3).
 
-## Перевірка
+## Verification
 
-Верифікація: на телефоні додати готівкову витрату, змінити її, видалити використану категорію з переносом операцій і скасувати імпорт.
+Verification: on a phone, add a cash expense, change it, delete a used category with a move of its operations, and cancel an import.
 
 ## References
 
 - parent — {project-root}/docs/epic-spending-tracking/epic-spending-tracking.md, section Requirements
-- сторі 1 — {project-root}/docs/epic-spending-tracking/tickets/story-a-person-imports-a-bank-statement.md
+- story 1 — {project-root}/docs/epic-spending-tracking/tickets/story-a-person-imports-a-bank-statement.md
 - API contract — {project-root}/../finora-backend/openapi.json
 
 ## Notes
 
-- Покупки, оплачені знятою готівкою, вручну не додаються, бо зняття вже є витратою.
-- Сума ручної операції вводиться додатним числом; знак зберігається за типом.
+- Purchases paid with withdrawn cash are not added by hand, because the withdrawal is already an expense.
+- The amount of a manual operation is entered as a positive number; the sign is stored by the type.
