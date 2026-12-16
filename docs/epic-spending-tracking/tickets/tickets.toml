@@ -36,3 +36,16 @@ after = [2]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A person manages categories in a grid"
+description = "Categories become a grid of icons; adding and editing move to their own pages, and a category can be changed."
+verify = "On a phone, add a category, rename a starting one, change its colour, delete it by moving its operations."
+covers = ["REQ-07", "REQ-08", "REQ-09"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [3]
+hitl = false
+risk = "medium"
+refine = true
