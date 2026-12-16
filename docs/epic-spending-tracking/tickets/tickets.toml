@@ -49,3 +49,16 @@ after = [3]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A guest reads what Finora does"
+description = "The guest home page describes Finora and shows live public totals, served as an ISR page."
+verify = "On a production build, open the home page as a guest, add an operation and see the totals change after a minute."
+covers = ["REQ-02"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [4]
+hitl = true
+risk = "medium"
+refine = true
