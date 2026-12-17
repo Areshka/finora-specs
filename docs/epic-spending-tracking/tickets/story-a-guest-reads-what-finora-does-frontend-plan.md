@@ -94,3 +94,53 @@ context:
 - `account` і вузький телефон у `dashboard` падають так само на базовій гілці `fed11fe`; `language` там теж падає (лічильник запитів).
 - На головній більше немає нижнього блоку з перемикачем мови й умовами (прибраний із `home.tsx`), тому `language` тепер зупиняється на пошуку перемикача. Сторі досі його вимагає; чекає рішення власника.
 - Рішення власника (2026-12-16): перемикач мови — у загальному підвалі сайту. `language`, `home`, `smoke`, `sign-in`: 21 з 22, desktop `language` лише на лічильнику запитів (22 при порозі 20). Селектор мови в `account.spec.ts` звужено до `main`.
+
+## Зміна: пошуковики й прев’ю посилань (SEO-1–SEO-5)
+
+Погоджено власником 2026-12-16. Попередні зміни вже в `develop` (PR finora-frontend#18), тому гілка нова, від `develop`. Бекенду не стосується. Деталі — в архітектурі, розділ «Метадані (SEO)».
+
+Code Map:
+
+- `src/shared/services/intl/page-metadata.ts` — мовний префікс у `canonical` і `og:url`; опції для `hreflang`, картинки та `noindex`
+- `src/shared/lib/sitemap.ts`, `app/common/sitemap.ts` — приймати шлях; записи для головної й умов обома мовами
+- `app/[locale]/(app)/(main)/page.tsx` — `generateMetadata`; `revalidate = 60` лишається
+- `app/[locale]/(app)/terms-and-conditions/page.tsx` — увімкнути `hreflang`
+- `noindex`: `forgot-password`, `forgot-password/verify-code`, `reset-password`, `reset-password/success`, `sign-up/verify-email`, `sign-up/success`, `sign-up/google`, `google-popup`, `session-is-over` (метаданих ще не має)
+- `public/static/og/uk.png`, `en.png` — нові, 1200×630
+- `src/application/locales/` — `pnpm translations`, заголовок і опис зі сторі
+- `e2e/tests/home.spec.ts` — метадані головної
+
+Завдання:
+
+- [x] Одна функція мовної адреси для метаданих і карти сайту, з unit-тестами обох мов
+- [x] `createPageMetadata`: `canonical`, `og:url`, `hreflang` (`uk`, `en`, `x-default`), `og:image`, `twitter:card`, `noindex`
+- [x] Карта сайту: чотири адреси без подвоєного домену
+- [x] Метадані головної та тексти двома мовами
+- [x] Картинки прев’ю в стилі першого екрана; показати власнику до коміту (чекають його погляду)
+- [x] `noindex` на службових сторінках
+- [x] e2e гостя: заголовок, `canonical`, `hreflang` головної
+
+Перевірка: `pnpm typecheck`, `pnpm lint`, `pnpm test:ci`, `pnpm e2e` для `home`; `pnpm build` — `/uk` і `/en` лишаються з Revalidate 1m; у зібраному HTML і `/common/sitemap.xml` перевірити SEO-1, SEO-3, SEO-4, SEO-5.
+
+Результати (2026-12-16, гілка `feat/guest-home-seo`, не закомічено):
+
+- `proxy.ts`: `robots.txt`, `sitemap.xml` і `common/` віддавали 404, бо мовний маршрутизатор їх переписував; тепер виключені з нього.
+- `typecheck`, `lint` (2 давні попередження), `test:ci` 46/46; збірка проходить, `/uk` і `/en` мають revalidate 60.
+- На зібраних сторінках перевірено SEO-1, SEO-3, SEO-4, SEO-5. SEO-2 — лише після деплою.
+- e2e гостя в `home` (Chrome, dev-сервер): 4 з 4. Тест із реєстрацією не запускався: головну для залогіненого ці зміни не чіпають.
+
+## Зміна: меню гостя (HOME-8, HOME-9)
+
+Погоджено власником 2026-12-17. SEO-зміни вже в `develop` (PR finora-frontend#19), гілка `feat/guest-menu` від `develop`. Замінює «Ніколи: зміни шапки» вище.
+
+- [x] `widgets/layouts/main/ui/desktop-navigation.tsx`, `mobile-navigation.tsx`: пункти лише для залогіненого
+- [x] Unit: обидва меню в трьох станах сесії
+- [x] e2e `home`: у гостя приватних посилань немає, у залогіненого є
+
+Перевірка: `pnpm typecheck`, `pnpm lint`, `pnpm test:ci`, `pnpm e2e` для `home`.
+
+Результати (2026-12-17, не закомічено):
+
+- `typecheck`, `lint` (2 давні попередження), `test:ci` 49/49.
+- e2e гостя в `home` на десктопі й телефоні (Chrome, dev-сервер, заглушка статистики замість бекенду): 10 з 10.
+- Перевірку меню залогіненого в e2e додано, але не запускали: бекенд Finora не був запущений. HOME-9 покрито unit-тестом.
