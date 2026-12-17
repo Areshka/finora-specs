@@ -9,90 +9,90 @@ after: [4]
 refined: true
 hitl: true
 risk: medium
-translated: false
+translated: true
 ---
 
-# Гість читає, що вміє Finora
+# A guest reads what Finora does
 
-## Опис
+## Description
 
-Замість заглушки гість бачить головну сторінку: що таке Finora, як нею почати користуватися і кілька живих чисел. Сторінка віддається швидко, заздалегідь згенерованою, і сама оновлює числа без деплою (ISR).
+Instead of a placeholder, a guest sees a home page: what Finora is, how to start using it and a few live numbers. The page is served fast, generated in advance, and updates the numbers itself without a deploy (ISR).
 
-## Правила
+## Rules
 
-- **Вступ:** назва, одне речення про те, навіщо Finora (не переписувати витрати з Приват по одній), кнопки «Зареєструватися» та «Увійти».
-- **Переваги:** імпорт виписки ПриватБанку; категорії, які людина перевіряє перед збереженням; дашборд за місяць.
-- **Як це працює:** завантажити виписку, перевірити категорії, побачити місяць.
-- **Finora в цифрах:** скільки операцій записано і скільки з них додано з виписок, без переписування вручну. Числа загальні для всіх акаунтів.
-- **Час оновлення:** під числами «Оновлено» з датою й часом (за Києвом), коли сторінку згенеровано.
-- **Свіжість:** числа й час відстають не більше ніж на хвилину; перший, хто відкрив сторінку після цього, ще може побачити стару, наступний бачить нову.
-- **Числа недоступні:** сторінка показується, як завжди. Якщо раніше числа були, лишаються попередні разом зі своїм часом; якщо їх ще не було, блоку немає.
-- **Внизу:** перемикач мови й посилання на умови користування.
-- **Залогінений** з підтвердженою поштою теж бачить головну. Замість кнопок реєстрації та входу в нього одна: «Перейти на дашборд». Це замінює REQ-02 епіку.
-- **Меню в шапці:** пункти «Дашборд», «Операції», «Імпорт», «Категорії», «Імпорти» бачить лише залогінений. У гостя в шапці логотип і кнопки «Увійти» та «Зареєструватися»; на телефоні в меню лише ці дві кнопки. Правило діє на всіх сторінках із цією шапкою. Поки невідомо, чи людина залогінена, пунктів немає.
-- **Після входу й реєстрації** людина, як і раніше, потрапляє на дашборд, а не на головну.
-- **Непідтверджена пошта:** головна, як і зараз, веде на підтвердження.
+- **Intro:** the name, one sentence on why Finora exists (not copying Privat spending one operation at a time), the buttons "Зареєструватися" (Sign up) and "Увійти" (Sign in).
+- **Benefits:** PrivatBank statement import; categories a person checks before saving; a monthly dashboard.
+- **How it works:** upload a statement, check the categories, see the month.
+- **Finora in numbers:** how many operations are recorded and how many of them were added from statements, without copying by hand. The numbers are totals over all accounts.
+- **Time of update:** under the numbers, "Оновлено" (Updated) with the date and time (Kyiv) the page was generated.
+- **Freshness:** the numbers and time lag by no more than a minute; the first to open the page after that may still see the old one, the next one sees the new.
+- **Numbers unavailable:** the page is shown as usual. If there were numbers before, the previous ones stay with their time; if there were none yet, the block is absent.
+- **At the bottom:** a language switcher and a link to the terms of use.
+- **A signed-in person** with a confirmed email sees the home page too. Instead of the sign-up and sign-in buttons there is one: "Перейти на дашборд" (Go to the dashboard). This replaces REQ-02 of the epic.
+- **Header menu:** the items "Dashboard", "Operations", "Import", "Categories", "Imports" are seen only by a signed-in person. A guest's header has the logo and the buttons "Увійти" and "Зареєструватися"; on a phone the menu holds only these two. The rule holds on every page with this header. While it is unknown whether the person is signed in, there are no items.
+- **After sign-in and sign-up** a person still lands on the dashboard, not the home page.
+- **Unconfirmed email:** the home page, as now, leads to the confirmation.
 
-## Пошуковики й поширення посилань
+## Search engines and link sharing
 
-- **Заголовок і опис головної** — мовою сторінки:
+- **Title and description of the home page** — in the page's language:
   - uk: «Finora — облік витрат із виписки ПриватБанку»; «Finora читає виписку ПриватБанку й пропонує категорії. Перевірте їх і подивіться, куди пішли гроші за місяць.»
-  - en: «Finora — track spending from your PrivatBank statement»; «Finora reads your PrivatBank statement and suggests categories. Check them and see where your money went this month.»
-- **Прев’ю посилання:** головна в месенджері чи соцмережі показує заголовок, опис і картинку своєю мовою.
-- **Основна адреса:** кожна мовна версія сторінки називає основною саму себе, а не українську. Публічні сторінки (головна, умови користування) також називають адресу другої мови.
-- **Карта сайту:** головна й умови користування обома мовами, з робочими адресами.
-- **Не індексуються:** службові кроки (відновлення й скидання пароля, підтвердження пошти, екрани успіху, завершення реєстрації через Google, вікно Google, «сесія завершилась»). Вхід і реєстрація індексуються.
+  - en: "Finora — track spending from your PrivatBank statement"; "Finora reads your PrivatBank statement and suggests categories. Check them and see where your money went this month."
+- **Link preview:** the home page in a messenger or social network shows the title, description and picture in its language.
+- **Canonical address:** each language version of a page names itself as canonical, not the Ukrainian one. Public pages (home, terms of use) also name the address of the other language.
+- **Sitemap:** the home page and terms of use in both languages, with working addresses.
+- **Not indexed:** service steps (password recovery and reset, email confirmation, success screens, finishing sign-up through Google, the Google window, "session is over"). Sign-in and sign-up are indexed.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Вхід | Очікування |
+| ID | Scenario | Input | Expected |
 |----|----------|------|------------|
-| HOME-1 | Гість відкриває головну | — | Вступ, переваги, кроки, числа з часом, підвал |
-| HOME-1 | Кнопки | Натиск | Реєстрація або вхід |
-| HOME-5 | Залогінений відкриває головну | Адреса або логотип | Головна з кнопкою «Перейти на дашборд», без кнопок реєстрації та входу |
-| HOME-6 | Вхід паролем або через Google | Зі сторінки входу | Дашборд |
-| HOME-6 | Залогінений відкриває сторінку входу чи реєстрації | — | Дашборд |
-| HOME-7 | Непідтверджена пошта відкриває головну | — | Підтвердження пошти |
-| HOME-8 | Гість дивиться на шапку й меню телефона | — | Приватних пунктів немає, є вхід і реєстрація |
-| HOME-9 | Залогінений дивиться на шапку й меню телефона | — | Усі п’ять пунктів, як і раніше |
-| HOME-2 | Додано операції вручну | Через хвилину, друге оновлення | Число записаних більше, з виписок — те саме, час новіший |
-| HOME-2 | Імпорт виписки | Те саме | Більші обидва числа |
-| HOME-2 | Видалено операції чи акаунт | Те саме | Числа менші |
-| HOME-3 | Бекенд зупинено після того, як числа були | Оновлення через хвилину | Попередні числа й час |
-| HOME-3 | Бекенд недоступний під час збірки | — | Збірка проходить, блоку чисел немає, доки бекенд не відповість |
-| HOME-4 | Жодної операції | — | Нулі |
-| SEO-1 | Головна обома мовами | HTML сервера | Заголовок і опис своєю мовою, основна адреса — своя, є адреса другої мови |
-| SEO-2 | Посилання на головну надіслано в месенджер | `/` або `/en` | Прев’ю з заголовком, описом і картинкою своєю мовою |
-| SEO-3 | Пошуковик читає карту сайту | — | Чотири адреси (головна й умови, дві мови), кожна відкривається |
-| SEO-4 | Англійська внутрішня сторінка | HTML сервера | Основна адреса починається з `/en` |
-| SEO-5 | Службовий крок | HTML сервера | Позначка «не індексувати» |
-| INV-1, INV-4 | Числа | — | Лише дві загальні кількості: без сум, описів, імен і даних окремих людей |
-| INV-2, INV-3 | Англійська, телефон | — | Перекладено, числа й дата за мовою; без горизонтального прокручування |
+| HOME-1 | A guest opens the home page | — | Intro, benefits, steps, numbers with time, footer |
+| HOME-1 | Buttons | Press | Sign-up or sign-in |
+| HOME-5 | A signed-in person opens the home page | Address or logo | The home page with a "Перейти на дашборд" button, without sign-up and sign-in buttons |
+| HOME-6 | Sign-in with a password or through Google | From the sign-in page | Dashboard |
+| HOME-6 | A signed-in person opens the sign-in or sign-up page | — | Dashboard |
+| HOME-7 | An unconfirmed email opens the home page | — | Email confirmation |
+| HOME-8 | A guest looks at the header and phone menu | — | No private items, sign-in and sign-up are there |
+| HOME-9 | A signed-in person looks at the header and phone menu | — | All five items, as before |
+| HOME-2 | Operations added by hand | After a minute, the second reload | The recorded number is higher, from statements the same, a newer time |
+| HOME-2 | A statement imported | The same | Both numbers higher |
+| HOME-2 | Operations or an account deleted | The same | The numbers are lower |
+| HOME-3 | The backend stopped after there were numbers | Regeneration a minute later | The previous numbers and time |
+| HOME-3 | The backend is unavailable during the build | — | The build passes, there is no numbers block until the backend answers |
+| HOME-4 | No operations | — | Zeros |
+| SEO-1 | The home page in both languages | Server HTML | Title and description in its language, canonical address is its own, the other language's address is there |
+| SEO-2 | A link to the home page sent in a messenger | `/` or `/en` | A preview with title, description and picture in its language |
+| SEO-3 | A search engine reads the sitemap | — | Four addresses (home and terms, two languages), each opens |
+| SEO-4 | An English inner page | Server HTML | The canonical address starts with `/en` |
+| SEO-5 | A service step | Server HTML | A "do not index" mark |
+| INV-1, INV-4 | Numbers | — | Two total counts only: no amounts, descriptions, names or data of individuals |
+| INV-2, INV-3 | English, phone | — | Translated, numbers and date by language; no horizontal scrolling |
 
-## Критерії приймання
+## Acceptance criteria
 
-- Увесь текст, кнопки й числа є в HTML, який віддає сервер, ще до виконання скриптів.
-- На виробничій збірці сторінка для `/uk` та `/en` статична з інтервалом оновлення 60 секунд.
-- Усі випадки матриці виконуються.
+- All text, buttons and numbers are in the HTML the server sends, before scripts run.
+- In a production build the page for `/uk` and `/en` is static with a revalidation interval of 60 seconds.
+- All cases of the matrix hold.
 
-## Що перевірити власнику
+## What the owner checks
 
-На `pnpm build && pnpm start` (у `pnpm dev` ISR не видно):
+On `pnpm build && pnpm start` (ISR is not visible in `pnpm dev`):
 
-1. Відкрити `/uk`, запам’ятати числа й час.
-2. Додати операцію.
-3. Через хвилину оновити: ще стара сторінка, заголовок `x-nextjs-cache: STALE`.
-4. Оновити ще раз: нові числа й час, `HIT`.
+1. Open `/uk`, note the numbers and time.
+2. Add an operation.
+3. A minute later reload: still the old page, header `x-nextjs-cache: STALE`.
+4. Reload again: new numbers and time, `HIT`.
 
-Прев’ю (SEO-2) перевіряється після деплою: месенджер не бачить `localhost`. Перед деплоєм задати справжню адресу сайту в `NEXT_PUBLIC_APP_URL`, інакше основні адреси й карта сайту вестимуть на `localhost`.
+The preview (SEO-2) is checked after deploy: a messenger does not see `localhost`. Before deploy set the real site address in `NEXT_PUBLIC_APP_URL`, or canonical addresses and the sitemap will lead to `localhost`.
 
-## Поза обсягом
+## Out of scope
 
-- Миттєве оновлення на вимогу після зміни операцій.
-- Інші числа (кількість людей, суми).
-- Реєстрація сайту в Google Search Console, структуровані дані, оптимізація швидкості.
-- Окремий дизайн-проєкт: використовуємо наявні стилі.
+- Instant on-demand update after operations change.
+- Other numbers (number of people, amounts).
+- Registering the site in Google Search Console, structured data, speed optimisation.
+- A separate design project: existing styles are used.
 
-## Відомий наслідок
+## Known consequence
 
-Числа публічні. Поки користувач один, «загальна статистика» — це кількість операцій власника.
+The numbers are public. While there is one user, the "total statistics" are the owner's number of operations.

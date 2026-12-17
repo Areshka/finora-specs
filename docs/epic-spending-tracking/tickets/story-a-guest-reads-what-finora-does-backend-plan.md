@@ -1,11 +1,11 @@
 ---
-title: 'Бекенд: гість читає, що вміє Finora'
+title: 'Backend: a guest reads what Finora does'
 type: feature
 ticket: '5'
 repo: finora-backend
 created: '2026-12-16'
 status: built
-translated: false
+translated: true
 baseline_revision: '00f470c'
 risk: medium
 context:
@@ -15,57 +15,57 @@ context:
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
-## Намір
+## Intent
 
-**Стосується:** HOME-2, HOME-4, INV-1, INV-4.
+**Traces:** HOME-2, HOME-4, INV-1, INV-4.
 
-**Проблема:** сторінці гостей нема звідки взяти живі числа.
+**Problem:** the guest page has nowhere to take live numbers from.
 
-**Підхід:** публічний `GET /api/v1/stats/public` з двома загальними кількостями.
+**Approach:** a public `GET /api/v1/stats/public` with two total counts.
 
-## Межі
+## Boundaries
 
-**Завжди:** лише два числа; жодне поле операції не читається.
+**Always:** two numbers only; no operation field is read.
 
-**Ніколи:** суми, описи, кількість людей, дані окремого акаунта; нові таблиці чи міграції.
+**Never:** amounts, descriptions, number of people, data of one account; new tables or migrations.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Очікуване |
+| ID | Scenario | Expected |
 |----|----------|-----------|
-| HOME-2 | Запит без токена | 200, два цілі числа |
-| HOME-2 | Додано вручну | Записаних +1, з виписок без змін |
-| HOME-2 | Імпорт N рядків | Обидва +N |
-| HOME-2 | Видалення операції, відміна імпорту | Числа зменшуються |
-| HOME-4 | Порожня база | Нулі |
-| INV-1 | Операції двох акаунтів | Спільна сума, без поділу |
+| HOME-2 | A request without a token | 200, two integers |
+| HOME-2 | Added by hand | Recorded +1, from statements unchanged |
+| HOME-2 | Import of N rows | Both +N |
+| HOME-2 | Deleting an operation, cancelling an import | The numbers go down |
+| HOME-4 | Empty database | Zeros |
+| INV-1 | Operations of two accounts | A common total, no breakdown |
 
 </frozen-after-approval>
 
 ## Code Map
 
-`../finora-backend`, нова гілка від `origin/develop`:
+`../finora-backend`, a new branch from `origin/develop`:
 
-- `src/use-cases/stats/public-stats.use-case.ts`, `stats.module.ts` — нові; два `operation.count` (усі; `importId: { not: null }`)
-- `src/presentation/controllers/stats.controller.ts`, `dto/stats.dto.ts` — нові; без guard-ів; поля `recorded`, `imported`
-- `src/app.module.ts` — модуль і контролер
-- `test/stats.spec.ts` — новий, за зразком `dashboard.spec.ts`
+- `src/use-cases/stats/public-stats.use-case.ts`, `stats.module.ts` — new; two `operation.count` (all; `importId: { not: null }`)
+- `src/presentation/controllers/stats.controller.ts`, `dto/stats.dto.ts` — new; no guards; fields `recorded`, `imported`
+- `src/app.module.ts` — module and controller
+- `test/stats.spec.ts` — new, modelled on `dashboard.spec.ts`
 - `openapi.json`
 
-## Завдання
+## Tasks
 
-- [x] Use case, модуль, DTO, контролер
+- [x] Use case, module, DTO, controller
 - [x] `pnpm generate:openapi`
-- [x] Тести за матрицею; спільна тестова база, тому порівнювати приріст, а не абсолютні числа
+- [x] Tests per the matrix; the test database is shared, so compare the growth, not absolute numbers
 
-**Критерії приймання:**
+**Acceptance criteria:**
 - WHEN anyone requests the public totals, the API shall return the number of operations and the number of imported ones, and nothing else.
 
-## Перевірка
+## Verification
 
-`pnpm docker:deps`, `pnpm db:migrate`, далі `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm test`. Бази власника не чіпати: тести на тимчасових контейнерах на інших портах.
+`pnpm docker:deps`, `pnpm db:migrate`, then `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm test`. Do not touch the owner's database: tests on temporary containers on other ports.
 
 ## Implementation Notes
 
-- Гілка `feat/public-stats` від `origin/develop` (2026-12-16), не закомічено.
-- `pnpm typecheck`, `eslint`, `generate:openapi`, `build`, `test` (192/192) на тимчасових контейнерах. Міграцій немає.
+- Branch `feat/public-stats` from `origin/develop` (2026-12-16), not committed.
+- `pnpm typecheck`, `eslint`, `generate:openapi`, `build`, `test` (192/192) on temporary containers. No migrations.

@@ -1,11 +1,11 @@
 ---
-title: 'Бекенд: дашборд, повернення, місяць доходу та пошук операцій'
+title: 'Backend: dashboard, refunds, the month of an income and operation search'
 type: feature
 ticket: '3'
 repo: finora-backend
 created: '2026-12-16'
 status: built
-translated: false
+translated: true
 baseline_revision: '65e2b93'
 risk: medium
 context:
@@ -16,71 +16,71 @@ context:
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
-## Намір
+## Intent
 
-**Стосується:** REQ-21, REQ-22, REQ-24, REQ-25–REQ-30, INV-1, INV-4.
+**Traces:** REQ-21, REQ-22, REQ-24, REQ-25–REQ-30, INV-1, INV-4.
 
-**Проблема:** API не знає повернень і перенесення доходу, не шукає операції й не рахує дашборд.
+**Problem:** the API knows nothing of refunds or moving an income, does not search operations and does not calculate a dashboard.
 
-**Підхід:** за затвердженою архітектурою. Імпорт, ручне внесення й категорії сторі 1–2 не ламаються.
+**Approach:** per the approved architecture. Import, manual entry and categories of stories 1–2 do not break.
 
-## Межі
+## Boundaries
 
-**Завжди:** чужі дані не потрапляють у відповідь і не змінюються (INV-1); у логах немає сум, описів, тексту пошуку (INV-4); `sourceKey` не змінюється; гроші — десяткові числа.
+**Always:** other people's data never appears in a response and is never changed (INV-1); logs hold no amounts, descriptions or search text (INV-4); `sourceKey` does not change; money is decimal numbers.
 
-**Ніколи:** ліміти по категоріях; пошук по всіх місяцях; позначка повернення в `preview` / `imports`; перенесення повернення в інший місяць.
+**Never:** category limits; search across all months; a refund mark in `preview` / `imports`; moving a refund to another month.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Очікуване |
+| ID | Scenario | Expected |
 |----|----------|-----------|
-| REQ-21 | Дохід 100 з `isRefund` і категорією / без | Доходи без нього; витрати менші на 100; сума в категорії / без категорії |
-| REQ-21 | Повернень більше за витрати | Витрати й сума категорії від’ємні |
-| REQ-21 | `isRefund` з витратою чи переказом; чужа категорія | 422, нічого не змінено |
-| REQ-21 | Зняти позначку; змінити тип на витрату | Категорія очищена / обов’язкова; позначки немає |
-| REQ-21 | Позначити імпортоване й завантажити виписку знову | Позначка є, дубліката немає |
-| REQ-21 | Видалити категорію з поверненням через `moveTo` | Повернення переходить |
-| REQ-22 | Зарплата 27.11 з `incomeMonth` грудень | Список, підсумки й дашборд грудня її мають, листопада — ні |
-| REQ-22 | `incomeMonth` = місяць дати | Зберігається без перенесення |
-| REQ-22 | `incomeMonth` у витрати чи повернення; поза 2000–2100 | 422 |
-| REQ-24 | `categoryId`; `amountFrom`/`amountTo` по модулю; `search` українською іншим регістром; разом | Лише відповідні; `total` — знайдені, `totals` — за весь місяць |
-| REQ-24 | `%`, `_` у `search` | Звичайні символи |
-| REQ-24 | `amountFrom` > `amountTo`; не число; `search` довший за 100 | 422 |
-| REQ-25–27 | Місяць із відомими сумами й переказом | Підсумки збігаються зі списком; сума категорій = витратам |
-| REQ-28 | Без доходу; витрати більші за дохід; витрати від’ємні | `null`; 150; 0 |
-| REQ-29 | 3 дні із сьогодні, залишок 300; від’ємний; інший місяць | `100.00`; `0.00`; `null` |
-| REQ-29 | Ніч на перше число за Києвом | «Сьогодні» — київське |
-| REQ-30 | Два місяці; попередній порожній | Обидві суми й різниця; `0.00` |
-| INV-1 | Другий акаунт: дашборд, фільтр за чужою категорією | Лише своє; порожньо |
-| INV-4 | Пошук успішний і з помилкою при `LOG_LEVEL=debug` | У логах немає query |
-| — | `PUT` імпортованої з незміненим описом понад 500 | Зберігається; новий опис понад 500 — 422 |
+| REQ-21 | Income 100 with `isRefund` and a category / without | Income excludes it; expenses are 100 lower; the amount is in the category / without a category |
+| REQ-21 | Refunds exceed expenses | Expenses and the category amount are negative |
+| REQ-21 | `isRefund` on an expense or a transfer; another account's category | 422, nothing changed |
+| REQ-21 | Remove the mark; change the type to expense | Category cleared / required; no mark |
+| REQ-21 | Mark an imported one and upload the statement again | The mark stays, no duplicate |
+| REQ-21 | Delete a category holding a refund with `moveTo` | The refund moves |
+| REQ-22 | A salary of 27.11 with `incomeMonth` December | December's list, totals and dashboard have it, November's do not |
+| REQ-22 | `incomeMonth` = the month of the date | Saved as not moved |
+| REQ-22 | `incomeMonth` on an expense or a refund; outside 2000–2100 | 422 |
+| REQ-24 | `categoryId`; `amountFrom`/`amountTo` by absolute value; `search` in Ukrainian in another case; combined | Only matching ones; `total` — found, `totals` — of the whole month |
+| REQ-24 | `%`, `_` in `search` | Ordinary characters |
+| REQ-24 | `amountFrom` > `amountTo`; not a number; `search` longer than 100 | 422 |
+| REQ-25–27 | A month with known sums and a transfer | Totals agree with the list; the sum of categories = expenses |
+| REQ-28 | No income; expenses above income; expenses negative | `null`; 150; 0 |
+| REQ-29 | 3 days including today, balance 300; negative; another month | `100.00`; `0.00`; `null` |
+| REQ-29 | The night of the first day of a month in Kyiv | "Today" is Kyiv's |
+| REQ-30 | Two months; the previous one empty | Both amounts and the difference; `0.00` |
+| INV-1 | A second account: dashboard, filter by another's category | Own data only; empty |
+| INV-4 | A successful and a failed search at `LOG_LEVEL=debug` | No query in the logs |
+| — | `PUT` of an imported one with an unchanged description over 500 | Saved; a new description over 500 — 422 |
 
 </frozen-after-approval>
 
 ## Code Map
 
-Бекенд `../finora-backend`, нова гілка від `origin/develop`:
+Backend `../finora-backend`, a new branch from `origin/develop`:
 
-- `prisma/schema/operation.prisma` — `isRefund`, `incomeMonth`, індекс `(userId, incomeMonth)`; нова міграція
-- `src/use-cases/finance/operation-rules.ts` (або сусідній файл) — `inMonth`, `monthTotals`, відсоток, денний ліміт, київське «сьогодні»
-- `src/use-cases/finance/` — новий `dashboard.use-case.ts`; змінюються `list-operations`, `create-operation`, `update-operation`, `manual-operation`, `listed-operation`, `finance.module`
-- `src/presentation/` — новий `controllers/dashboard.controller.ts` і `dto/dashboard.dto.ts`; `dto/operation.dto.ts`, `controllers/operation.controller.ts`
+- `prisma/schema/operation.prisma` — `isRefund`, `incomeMonth`, index `(userId, incomeMonth)`; a new migration
+- `src/use-cases/finance/operation-rules.ts` (or a neighbouring file) — `inMonth`, `monthTotals`, percentage, daily limit, Kyiv "today"
+- `src/use-cases/finance/` — a new `dashboard.use-case.ts`; changes in `list-operations`, `create-operation`, `update-operation`, `manual-operation`, `listed-operation`, `finance.module`
+- `src/presentation/` — a new `controllers/dashboard.controller.ts` and `dto/dashboard.dto.ts`; `dto/operation.dto.ts`, `controllers/operation.controller.ts`
 - `src/infrastructure/common/interceptors/rest-logging.interceptor.ts`, `common/filters/base.exception.filter.ts`, `bootstrap/application.bootstrap.ts`
-- `test/dashboard.spec.ts` (новий), за зразком `corrections.spec.ts`; `openapi.json`
+- `test/dashboard.spec.ts` (new), modelled on `corrections.spec.ts`; `openapi.json`
 
-## Завдання
+## Tasks
 
-- [x] Схема й міграція; наявні дані не змінюються
-- [x] `inMonth` і `monthTotals`; `list-operations` на них (витрати зі знаком; опис у DTO `totals` виправити)
-- [x] `POST` / `PUT`: `isRefund`, `incomeMonth`, категорія повернення, правила 422; відповіді з новими полями
-- [x] `PUT`: незмінений опис понад 500 символів приймається
-- [x] Фільтри `GET /operations`; перевірити тестом, чи Prisma екранує `%` і `_`, і якщо ні — екранувати
-- [x] `GET /api/v1/dashboard` з guard-ами й `@SensitiveData()`
-- [x] Логи: `url` і `referer` без query для чутливих контролерів; `path` без query в логах фільтра помилок; Sentry без `query_string`
-- [x] `pnpm generate:openapi`; перевірити, що nullable-поля не стали масивами (як було з `categoryId`)
-- [x] Тести: кожен рядок матриці; денний ліміт і київське «сьогодні» — на чистих функціях з переданою датою; наявні тести проходять
+- [x] Schema and migration; existing data does not change
+- [x] `inMonth` and `monthTotals`; `list-operations` uses them (signed expenses; fix the `totals` description in the DTO)
+- [x] `POST` / `PUT`: `isRefund`, `incomeMonth`, the category of a refund, the 422 rules; responses with the new fields
+- [x] `PUT`: an unchanged description over 500 characters is accepted
+- [x] Filters of `GET /operations`; check by test whether Prisma escapes `%` and `_`, and escape them if not
+- [x] `GET /api/v1/dashboard` with guards and `@SensitiveData()`
+- [x] Logs: `url` and `referer` without query for sensitive controllers; `path` without query in the error filter logs; Sentry without `query_string`
+- [x] `pnpm generate:openapi`; check that nullable fields did not become arrays (as happened with `categoryId`)
+- [x] Tests: every row of the matrix; the daily limit and Kyiv "today" on pure functions with a passed date; existing tests pass
 
-**Критерії приймання:**
+**Acceptance criteria:**
 - REQ-21: WHEN a person marks incoming money as a refund, the API shall subtract it from expenses and not count it as income.
 - REQ-22: WHEN a person assigns an income to another month, the API shall count and list it in that month only.
 - REQ-24: WHEN filters are given, the API shall return only matching operations and totals of the whole month.
@@ -89,40 +89,40 @@ context:
 
 ## Implementation Notes
 
-- Гілка `feat/month-dashboard` від `origin/develop` (`65e2b93`), не закомічено. Міграція `20261216095510_month_dashboard`; dev-база власника не мігрована.
-- Перевірено на тимчасових контейнерах (5433, 6380, 1027/8027): `typecheck`, `lint`, `build`, `generate:openapi`, 185 тестів (нові — `test/dashboard.spec.ts`).
-- Понад план: у відповіді дашборда є `operationCount` (потрібен порожньому стану); query прибрано з `path` і в тілі відповіді про помилку, не лише в логах; Sentry не збирає також параметри запитів до бази та локальні змінні.
-- `%`, `_` і `\` у пошуку екрануються в `list-operations`; тест це перевіряє.
-- Незалежного код-рев’ю не було.
+- Branch `feat/month-dashboard` from `origin/develop` (`65e2b93`), not committed. Migration `20261216095510_month_dashboard`; the owner's dev database is not migrated.
+- Checked on temporary containers (5433, 6380, 1027/8027): `typecheck`, `lint`, `build`, `generate:openapi`, 185 tests (new ones — `test/dashboard.spec.ts`).
+- Beyond the plan: the dashboard response has `operationCount` (needed by the empty state); the query is removed from `path` in the error response body too, not only in the logs; Sentry also does not collect database query parameters and local variables.
+- `%`, `_` and `\` in a search are escaped in `list-operations`; a test checks it.
+- There was no independent code review.
 
-## Перевірка
+## Verification
 
-- `pnpm docker:deps && pnpm db:migrate && pnpm typecheck && pnpm lint && pnpm build && pnpm test && pnpm generate:openapi` — проходить. Якщо порти зайняті — у копії репозиторію на тимчасових контейнерах.
+- `pnpm docker:deps && pnpm db:migrate && pnpm typecheck && pnpm lint && pnpm build && pnpm test && pnpm generate:openapi` — passes. If the ports are taken, run in a copy of the repository on temporary containers.
 
 ## Design Notes
 
-- Викладати разом з фронтендом: старий фронтенд при `PUT` скинув би позначку повернення й перенесення, бо `PUT` замінює значення повністю.
-- План фронтенду спирається на новий `openapi.json`, тому цей будується першим.
+- Deploy together with the frontend: the old frontend would drop the refund mark and the moved month on `PUT`, because `PUT` replaces the values completely.
+- The frontend plan relies on the new `openapi.json`, so this one is built first.
 
 ## Code Review
 
 ### 2026-12-16
 
-Обидва репозиторії разом: 3 потребують рішення, 5 виправлень, 0 відкладено, 7 відхилено.
+Both repositories together: 3 need a decision, 5 patches, 0 deferred, 7 rejected.
 
-- [x] [Review][Decision] `PUT` без `isRefund`/`incomeMonth` стирає позначку повернення й перенесений місяць — стара вкладка чи старий фронтенд зроблять це мовчки. Варіанти: (а) без полів лишати збережене; (б) вимагати поля; (в) лишити. Вирішено: (а), зроблено.
-- [x] [Review][Patch] Тести: перенесення місяця через `PUT`, значення денного ліміту, `Referer` без умов пошуку в логах [test/dashboard.spec.ts]
-- [x] [Review][Patch] Місяць 2100 приймається для доходу, але не читається; зайвий `.refine`; опис поля каже 500 при межі 5000 [src/presentation/dto/operation.dto.ts:24,93-105]
+- [x] [Review][Decision] `PUT` without `isRefund`/`incomeMonth` erases the refund mark and the moved month — an old tab or the old frontend would do it silently. Options: (a) keep the saved values when the fields are absent; (b) require the fields; (c) leave as is. Decided: (a), done.
+- [x] [Review][Patch] Tests: moving a month through `PUT`, the daily limit value, `Referer` without search terms in the logs [test/dashboard.spec.ts]
+- [x] [Review][Patch] Month 2100 is accepted for an income but cannot be read; a redundant `.refine`; the field description says 500 while the limit is 5000 [src/presentation/dto/operation.dto.ts:24,93-105]
 
-**Відхилено:**
-- Порожня дата ламає вибір місяця — неправда: календар `required`, дата завжди є.
-- `logging.fetches.fullUrl` пише пошук у логи — неправда: лише dev-сервер; Sentry чи аналітики у веб-застосунку немає.
-- Місяць лише з переказами без підказки — неправда: історія говорить про місяць без операцій.
-- «Count in month» не прив'язаний до полів — дрібне; виправлення змінює API спільного компонента.
-- «Додати операцію» з порожнього дашборда не відкриває форму за той місяць — дрібне; історія вимагає лише переходу.
-- Видалена між двома читаннями категорія підписана як «Повернення без категорії» — дрібне, лише гонка.
+**Rejected:**
+- An empty date breaks the month choice — not true: the calendar is `required`, there is always a date.
+- `logging.fetches.fullUrl` writes the search to logs — not true: dev server only; the web app has no Sentry or analytics.
+- A month with transfers only has no hint — not true: the story speaks of a month without operations.
+- "Count in month" is not tied to the fields — minor; fixing it changes the API of a shared component.
+- "Add an operation" on an empty dashboard does not open the form for that month — minor; the story requires only the navigation.
+- A category deleted between two reads is labelled "Refunds without a category" — minor, a race only.
 
-**Після виправлень:** typecheck, lint, build, generate:openapi, test (186/186) — проходять.
+**After the patches:** typecheck, lint, build, generate:openapi, test (186/186) — pass.
 
-**Колір категорії (2026-12-16, на прохання власника):** `categories.color` (1…18), міграція `20261216120000_category_color` роздає наявним за порядком списку; новій — найменш ужитий; `color` у відповідях API. typecheck, lint, build, test (187/187) проходять.
-Вибір кольору: `POST /api/v1/categories` приймає необов’язковий `color`.
+**Category colour (2026-12-16, at the owner's request):** `categories.color` (1…18), migration `20261216120000_category_color` hands them out to existing ones in list order; a new one gets the least used; `color` in API responses. typecheck, lint, build, test (187/187) pass.
+Choosing a colour: `POST /api/v1/categories` accepts an optional `color`.
