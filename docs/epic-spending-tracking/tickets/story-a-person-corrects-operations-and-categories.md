@@ -38,11 +38,18 @@ The wording of the requirements comes from the epic.
 3. **Editing:** in an operation that an import created, everything can be changed (date, amount, type, category, description). The duplicate key stays, so uploading the statement again does not duplicate it.
 4. **Deleting:** a deleted imported operation does not come back when the same statement is uploaded again.
 
+## Owner decisions (2026-12-17)
+
+5. **Deleting a manual operation that a row was matched with:** the statement row is offered for import again.
+
+Decision 5, the matching rule and two rows of the matrix were approved by the owner on 2026-12-17.
+
 ## Rules
 
 - **Manual operation:** a date (no time), an amount greater than zero, a type "expense" or "income", an optional description. A category is required for an expense only; an income has none (epic).
 - **Changing the type:** expense ↔ income freely; moving to income clears the category, moving to expense makes it required. A transfer between own cards stays a transfer: it does not become an expense or an income, nor the other way round; its date, amount and description can be changed.
 - **Match with a manual one:** a match is a manual operation of the same type and the same amount whose date differs from the row's date by no more than two days. One manual operation matches at most one statement row; transfers are not matched.
+- **Deleting the manual one after "same":** once such a manual operation is deleted, the next upload of the statement shows its row as new; if another manual operation matches, Finora asks again. Changing the manual operation (date, amount, type) does not bring the row back. This does not apply to answers given before this change: their link to the manual operation was not saved, and those rows stay skipped.
 - **Category icon:** when adding a category, an icon can be chosen from a fixed set (the same one Finora picks by name: a cart, a car, a home, a gift and so on, and a neutral "tag"). If none is chosen, the icon is picked by name, as for the starting categories. The icon is shown on the categories page and next to the category of an operation. The icon of an existing category cannot be changed (nor can its name). The colour is not chosen.
 - **Deleting a category:** without operations — at once; with operations — another category is required, and the operations move to it. Remembered payee categories that pointed to the deleted one move to the same category.
 - **Difference of the month:** under the month's income and expenses their difference is shown: income minus expenses for the whole month, not only for the page. A positive one has a "+" sign and is green, a negative one has a "−" sign and is red, zero has no sign and no colour. The sign is always there, the colour only underlines it (INV-3). It changes together with the totals after an operation is added, changed or deleted.
@@ -78,6 +85,8 @@ The wording of the requirements comes from the epic.
 | REQ-09 | The replacement is itself or foreign | The same category; a category of another account | Refused |
 | REQ-18 | A match | A manual expense and a statement row of the same type and amount, 2 days apart | Asks whether it is the same |
 | REQ-18 | "Same" | Confirm | One operation (the manual one) stays; uploading again does not ask again |
+| REQ-18 | Deleting the manual one after "same" | Delete it, upload the same statement | The row is new and can be saved |
+| REQ-18 | Changing the manual one after "same" | Change the date or amount, upload the same statement | The row stays skipped |
 | REQ-18 | "Different" | Confirm | Two stay |
 | REQ-18 | Three days apart or another amount | Other values | Does not ask |
 | REQ-18 | Two manual ones and one row | Both fit | Asks about one; the other stays free for another row |

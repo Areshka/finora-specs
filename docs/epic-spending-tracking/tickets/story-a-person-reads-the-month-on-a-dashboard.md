@@ -9,124 +9,124 @@ after: [2]
 refined: true
 hitl: false
 risk: medium
-translated: false
+translated: true
 ---
 
-# Людина читає місяць на дашборді
+# A person reads the month on a dashboard
 
-## Опис
+## Description
 
-Людина бачить на дашборді підсумки місяця, витрати по категоріях і порівняння з минулим місяцем, позначає повернення, відносить дохід до іншого місяця й знаходить операції. Імпорт, ручне внесення та категорії зі сторі 1 і 2 лишаються як є, крім названого тут.
+A person sees the month's totals, expenses by category and a comparison with the previous month on a dashboard, marks refunds, assigns an income to another month and finds operations. Import, manual entry and categories of stories 1 and 2 stay as they are, except what is named here.
 
-## Вимоги
+## Requirements
 
-Формулювання вимог — з епіку.
+The wording of the requirements comes from the epic.
 
-- **REQ-02 — Головна:** коли залогінена людина відкриває головну сторінку, застосунок перенаправляє її на дашборд.
-- **REQ-21 — Повернення:** коли людина позначає надходження як повернення, Finora віднімає його від витрат і не рахує доходом.
-- **REQ-22 — Місяць доходу:** коли людина відносить дохід до іншого місяця, Finora рахує його в тому місяці.
-- **REQ-24 — Пошук:** коли людина шукає чи фільтрує за категорією, сумою або назвою, Finora показує лише операції, що підходять.
-- **REQ-25 — Підсумки:** дашборд показує загальні доходи й витрати вибраного місяця.
-- **REQ-26 — Категорії:** дашборд показує витрати місяця по категоріях з діаграмою.
-- **REQ-27 — Вільний залишок:** дашборд показує доходи мінус витрати за місяць.
-- **REQ-28 — Використаний дохід:** доки в місяці є дохід, дашборд показує витрати у відсотках від доходу.
-- **REQ-29 — Денний ліміт:** доки переглядається поточний місяць, дашборд показує вільний залишок, поділений на кількість днів, що лишилися.
-- **REQ-30 — Порівняння:** дашборд показує витрати місяця поруч з витратами попереднього.
+- **REQ-02 — Home:** WHEN a signed-in person opens the home page, the web app shall redirect the person to the dashboard.
+- **REQ-21 — Refund:** WHEN a person marks incoming money as a refund, Finora shall subtract it from expenses, not count income.
+- **REQ-22 — Income month:** WHEN a person assigns an income to another month, Finora shall count it in that month.
+- **REQ-24 — Find:** WHEN a person searches or filters by category, amount or name, Finora shall list only matching operations.
+- **REQ-25 — Totals:** The dashboard shall show the selected month's total income and total expenses.
+- **REQ-26 — Categories:** The dashboard shall show the month's expenses by category, with a chart.
+- **REQ-27 — Free balance:** The dashboard shall show income minus expenses for the month.
+- **REQ-28 — Income used:** WHILE the month has income, the dashboard shall show expenses as a percentage of income.
+- **REQ-29 — Daily limit:** WHILE viewing the current month, the dashboard shall show free balance divided by the days left.
+- **REQ-30 — Comparison:** The dashboard shall show the month's expenses against the previous month's expenses.
 
-## Правила
+## Rules
 
-### Дашборд
+### Dashboard
 
-- Окрема сторінка з вибором місяця, таким самим, як на сторінці операцій: два окремі списки, місяць і рік. Без вибору — поточний місяць. Пункт «Дашборд» — перший у меню.
-- Сторінка операцій лишається з трьома своїми підсумками; вони рахуються за тими самими правилами, що й на дашборді, і завжди з ним збігаються.
-- **Підсумки місяця:** доходи — доходи, які не є поверненнями; витрати — витрати мінус повернення; вільний залишок — доходи мінус витрати. Перекази між своїми картками не входять нікуди.
-- **Категорії:** список від найбільшої суми до найменшої з сумою кожної; категорії без операцій не показуються. Сума рядків дорівнює витратам місяця. Діаграми: кругова з частками категорій і горизонтальні смуги в списку, колір категорії той самий, що в операціях і в списку категорій; колір зберігається в категорії й не змінюється, коли інші категорії додають чи видаляють; додаючи категорію, людина може вибрати колір із палітри, а якщо не вибрала, він призначається сам; назви, суми й частки видно текстом.
-- **Відсоток доходу:** ціле число; може бути більшим за 100; не менший за 0. Без доходу не показується.
-- **Денний ліміт:** лише для поточного місяця; днів до кінця місяця разом із сьогоднішнім; результат округлюється вниз до копійки; якщо залишок від’ємний або нульовий — 0.
-- «Сьогодні» й «поточний місяць» — за київським часом.
-- **Порівняння:** витрати вибраного місяця, витрати попереднього й різниця; обидва місяці цілі, навіть коли вибраний ще триває.
-- Місяць без операцій показує нулі й підказку, що операцій немає, з переходом до імпорту та ручного внесення.
+- A separate page with a choice of month, the same as on the operations page: two separate lists, month and year. Without a choice — the current month. The item "Dashboard" is first in the menu.
+- The operations page keeps its three totals; they are calculated by the same rules as on the dashboard and always agree with it.
+- **Month totals:** income — incomes that are not refunds; expenses — expenses minus refunds; free balance — income minus expenses. Transfers between own cards are in none of them.
+- **Categories:** a list from the largest amount to the smallest with the amount of each; categories without operations are not shown. The sum of the rows equals the month's expenses. Charts: a pie with category shares and horizontal bars in the list; a category's colour is the same as in operations and in the category list; the colour is stored in the category and does not change when other categories are added or deleted; when adding a category, a person can choose a colour from a palette, and if none is chosen it is assigned automatically; names, amounts and shares are visible as text.
+- **Percentage of income:** a whole number; can be over 100; not below 0. Not shown without income.
+- **Daily limit:** for the current month only; the days left until the end of the month include today; the result is rounded down to a kopiyka; if the balance is negative or zero — 0.
+- "Today" and "current month" are by Kyiv time.
+- **Comparison:** expenses of the chosen month, expenses of the previous one and the difference; both months whole, even when the chosen one is still running.
+- A month without operations shows zeros and a hint that there are no operations, leading to import and manual entry.
 
-### Повернення
+### Refunds
 
-- Повернення — це позначка на доході: на новому ручному чи на вже збереженому (також імпортованому). Під час перевірки імпорту позначки немає.
-- Категорію повернення вибирати не обов’язково (епік). Повернення без категорії показується на дашборді окремим рядком «Повернення без категорії» з від’ємною сумою.
-- Повернення рахується в місяці своєї дати; перенести його в інший місяць не можна.
-- Якщо повернень більше, ніж витрат, сума категорії чи всі витрати від’ємні й показуються зі знаком «−»; у діаграмі такі рядки без смуги.
-- Зняття позначки повертає надходження в доходи й прибирає категорію.
-- Витрата й переказ не можуть бути поверненням. Зміна типу на витрату знімає позначку.
-- Видалення категорії переносить і повернення, як інші операції.
+- A refund is a mark on an income: on a new manual one or on one already saved (an imported one too). There is no mark during the import review.
+- Choosing a category for a refund is optional (epic). A refund without a category is shown on the dashboard as a separate row "Refunds without a category" with a negative amount.
+- A refund counts in the month of its date; it cannot be moved to another month.
+- If refunds exceed expenses, a category amount or all expenses are negative and shown with a "−" sign; such rows have no bar in the chart.
+- Removing the mark returns the money to income and removes the category.
+- An expense and a transfer cannot be refunds. Changing the type to expense removes the mark.
+- Deleting a category moves refunds too, like other operations.
 
-### Місяць доходу
+### Month of an income
 
-- Лише для доходу, який не є поверненням; можна вибрати будь-який місяць від 2000 до 2100.
-- Дата операції не змінюється. Перенесений дохід видно у списку й підсумках вибраного місяця, а не місяця дати; в рядку є позначка «Зараховано на <місяць>» і справжня дата.
-- Зміна дати не змінює вибраний місяць. Якщо вибраний місяць дорівнює місяцю дати, дохід вважається неперенесеним. Зміна типу на витрату чи позначка повернення скасовують перенесення.
-- Перенесення не впливає на розпізнавання дублікатів і збігів з ручними операціями.
+- Only for an income that is not a refund; any month from 2000 to 2100 can be chosen.
+- The date of the operation does not change. A moved income is visible in the list and totals of the chosen month, not the month of the date; the row has a mark "Counted in <month>" and the real date.
+- Changing the date does not change the chosen month. If the chosen month equals the month of the date, the income is considered not moved. Changing the type to expense or marking a refund cancels the move.
+- Moving does not affect the recognition of duplicates and matches with manual operations.
 
-### Пошук і фільтри
+### Search and filters
 
-- На сторінці операцій, у межах вибраного місяця: категорія (одна), сума від і до (без знака), частина опису без урахування регістру. Умови діють разом.
-- Показується кількість знайдених; сторінки по 25. Підсумки лишаються за весь місяць.
-- Зміна умови повертає на першу сторінку; «Скинути» прибирає всі умови; зміна місяця теж.
-- Умови пошуку лишаються після перезавантаження сторінки й «назад».
+- On the operations page, within the chosen month: category (one), amount from and to (without a sign), a part of the description regardless of case. The conditions apply together.
+- The number found is shown; pages of 25. The totals stay for the whole month.
+- Changing a condition returns to the first page; "Reset" removes all conditions; so does changing the month.
+- The search conditions stay after a page reload and "back".
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Умова | Очікуване |
+| ID | Scenario | Condition | Expected |
 |----|----------|-------|-----------|
-| REQ-02 | Головна, залогінений | Відкрити `/` або увійти | Відкривається дашборд |
-| REQ-02 | Головна, гість | Відкрити `/` | Головна сторінка, як зараз |
-| REQ-02 | Непідтверджена пошта | Відкрити `/` | Підтвердження пошти |
-| INV-1 | Гість на дашборді | Відкрити дашборд | Вхід |
-| REQ-21 | Повернення з категорією | Надходження 100 | Доходи без них; категорія й витрати менші на 100 |
-| REQ-21 | Повернення без категорії | Надходження 100 | Окремий рядок «−100»; витрати менші на 100 |
-| REQ-21 | Повернень більше за витрати | Витрати 50, повернення 80 | Витрати «−30», залишок більший за доходи на 30 |
-| REQ-21 | Зняти позначку | Повернення з категорією | Знову дохід без категорії |
-| REQ-21 | Повернення з виписки | Позначити, завантажити виписку знову | Позначка є, дубліката немає |
-| REQ-21 | Позначити витрату чи переказ | — | Неможливо |
-| REQ-22 | Зарплата 27 листопада на грудень | Перенести | У грудні рахується й видно з позначкою; в листопаді ні |
-| REQ-22 | Повернути назад | Вибрати листопад | Звичайний дохід листопада, без позначки |
-| REQ-24 | Категорія | Вибрати одну | Лише операції й повернення цієї категорії |
-| REQ-24 | Сума | Від 100 до 100 | Операції на 100: витрати й доходи |
-| REQ-24 | Назва | Частина слова іншим регістром | Операції з нею в описі |
-| REQ-24 | Нічого не знайдено | — | Повідомлення й «Скинути» |
-| REQ-24 | Неправильна сума | «від» більше «до», не число | Пояснення біля поля; ця межа не змінює список, решта умов застосовуються |
-| REQ-25–27 | Місяць із відомими сумами | Доходи 1000, витрати 400 | 1000, 400, 600; сума категорій 400 |
-| REQ-28 | Місяць без доходу | — | Відсотка немає |
-| REQ-28 | Витрати більші за дохід | 1000 і 1500 | 150 % |
-| REQ-29 | 3 дні до кінця разом із сьогодні, залишок 300 | Поточний місяць | 100 |
-| REQ-29 | Від’ємний залишок | Поточний місяць | 0 |
-| REQ-29 | Минулий чи майбутній місяць | — | Денного ліміту немає |
-| REQ-30 | Два місяці з витратами | 400 і 500 минулого | Обидві суми й різниця «−100» |
-| REQ-30 | Минулий місяць порожній | — | Минулий місяць «0», різниця дорівнює витратам |
-| INV-1 | Другий акаунт | Той самий місяць; чужі операція й категорія | Лише свої числа; чуже відхиляється |
-| INV-2–4 | Англійська, телефон, логи | Пройти шляхи, зокрема пошук | Перекладено, без горизонтальної прокрутки; у логах немає сум, описів, тексту пошуку |
+| REQ-02 | Home, signed in | Open `/` or sign in | The dashboard opens |
+| REQ-02 | Home, guest | Open `/` | The home page, as now |
+| REQ-02 | Unconfirmed email | Open `/` | Email confirmation |
+| INV-1 | A guest on the dashboard | Open the dashboard | Sign-in |
+| REQ-21 | A refund with a category | Incoming 100 | Income excludes it; the category and expenses are 100 lower |
+| REQ-21 | A refund without a category | Incoming 100 | A separate row "−100"; expenses 100 lower |
+| REQ-21 | Refunds exceed expenses | Expenses 50, refund 80 | Expenses "−30", the balance is 30 above income |
+| REQ-21 | Remove the mark | A refund with a category | An income again, without a category |
+| REQ-21 | A refund from a statement | Mark it, upload the statement again | The mark stays, no duplicate |
+| REQ-21 | Mark an expense or a transfer | — | Impossible |
+| REQ-22 | A salary of 27 November into December | Move it | Counted and visible with the mark in December; not in November |
+| REQ-22 | Move it back | Choose November | An ordinary November income, without the mark |
+| REQ-24 | Category | Choose one | Only operations and refunds of that category |
+| REQ-24 | Amount | From 100 to 100 | Operations of 100: expenses and incomes |
+| REQ-24 | Name | A part of a word in another case | Operations with it in the description |
+| REQ-24 | Nothing found | — | A message and "Reset" |
+| REQ-24 | A wrong amount | "from" above "to", not a number | An explanation by the field; that bound does not change the list, the other conditions apply |
+| REQ-25–27 | A month with known sums | Income 1000, expenses 400 | 1000, 400, 600; the sum of categories 400 |
+| REQ-28 | A month without income | — | No percentage |
+| REQ-28 | Expenses above income | 1000 and 1500 | 150 % |
+| REQ-29 | 3 days left including today, balance 300 | Current month | 100 |
+| REQ-29 | Negative balance | Current month | 0 |
+| REQ-29 | A past or future month | — | No daily limit |
+| REQ-30 | Two months with expenses | 400 and 500 last month | Both amounts and the difference "−100" |
+| REQ-30 | The previous month is empty | — | Previous month "0", the difference equals the expenses |
+| INV-1 | A second account | The same month; another's operation and category | Own numbers only; another's is refused |
+| INV-2–4 | English, phone, logs | Go through the paths, search included | Translated, no horizontal scroll; no amounts, descriptions or search text in logs |
 
-## Обмеження
+## Limits
 
-- Поза обсягом: ліміти по категоріях, річна статистика, діаграми за кілька місяців, пошук по всіх місяцях, збережені фільтри, вміст головної сторінки для гостя.
+- Out of scope: category limits, yearly statistics, charts over several months, search across all months, saved filters, the content of the guest home page.
 
-## Перевірка
+## Verification
 
-Увійти й відкрити головну, позначити повернення, перенести зарплату на наступний місяць і звірити кожен підсумок зі списком.
+Sign in and open the home page, mark a refund, move a salary to the next month and check every total against the list.
 
-Власник вручну: після імпорту справжньої виписки звіряє доходи, витрати й категорії місяця з банком і своїм Excel; перевіряє дашборд на телефоні.
+The owner by hand: after importing a real statement, checks the month's income, expenses and categories against the bank and their Excel file; checks the dashboard on a phone.
 
-## Рішення власника (2026-12-16)
+## Owner decisions (2026-12-16)
 
-1. Категорія повернення необов’язкова; повернення без неї — окремий рядок на дашборді.
-2. Коли повернень більше за витрати, суми від’ємні.
-3. Повернення рахується в місяці своєї дати й не переноситься.
-4. Повернення позначається лише після збереження, не під час перевірки імпорту.
-5. Перенесений дохід видно в списку вибраного місяця з позначкою.
-6. Порівняння — з усім минулим місяцем.
-7. Пошук — у вибраному місяці за описом; підсумки лишаються за весь місяць.
-8. Діаграма — горизонтальні смуги. Змінено 2026-12-16 на прохання власника: додано кругову діаграму та кольори.
-9. Умови пошуку — в адресі сторінки; API вирізає їх зі своїх логів, проксі на проді налаштовується так само.
-10. «Сьогодні» й поточний місяць — за київським часом.
+1. The category of a refund is optional; a refund without one is a separate row on the dashboard.
+2. When refunds exceed expenses, amounts are negative.
+3. A refund counts in the month of its date and is not moved.
+4. A refund is marked only after saving, not during the import review.
+5. A moved income is visible in the list of the chosen month with a mark.
+6. The comparison is with the whole previous month.
+7. Search is within the chosen month, by description; totals stay for the whole month.
+8. The chart is horizontal bars. Changed on 2026-12-16 at the owner's request: a pie chart and colours added.
+9. Search conditions are in the page address; the API cuts them out of its logs, and the production proxy is set up the same way.
+10. "Today" and the current month are by Kyiv time.
 
-## Посилання
+## References
 
 - parent — {project-root}/docs/epic-spending-tracking/epic-spending-tracking.md, section Requirements
 - architecture — {project-root}/docs/epic-spending-tracking/tickets/story-a-person-reads-the-month-on-a-dashboard-architecture.md

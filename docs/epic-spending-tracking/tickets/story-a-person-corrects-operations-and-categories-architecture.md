@@ -15,6 +15,8 @@ Decisions that both repositories depend on. The behaviour is described in the [s
 
 Status: **approved by the owner on 2026-12-15** together with the story; the three open questions of section 4 are taken as proposed.
 
+**The change of 2026-12-17 is approved by the owner:** `IgnoredSourceKey.manualOperationId` (decision 5 of the story).
+
 ## 1. Shared
 
 ### Data
@@ -22,7 +24,7 @@ Status: **approved by the owner on 2026-12-15** together with the story; the thr
 | Change | Why |
 |---|---|
 | `Operation.sourceKey` and `Operation.importId` become optional | a manual operation has neither a key nor an import; the mark "imported" is `importId IS NOT NULL` |
-| A new table `IgnoredSourceKey`: `id`, `userId`, `sourceKey`, `createdAt`; index `(userId, sourceKey)` | keys that the statement no longer adds: a deleted imported operation (decision 4) and a row named "same" as a manual one (REQ-18) |
+| A new table `IgnoredSourceKey`: `id`, `userId`, `sourceKey`, `createdAt`, an optional `manualOperationId` (a foreign key to `Operation`, `ON DELETE CASCADE`); index `(userId, sourceKey)` | keys that the statement no longer adds: a deleted imported operation (decision 4) and a row named "same" as a manual one (REQ-18) |
 | `Category.icon`: an optional string, the key of an icon from a fixed set | the chosen icon; `NULL` — the icon by name (the starting and earlier added categories stay as they are) |
 | A unique index `(userId, lower(name))` on categories | a category name is not repeated regardless of case; written as an SQL migration, because Prisma cannot express it |
 
@@ -50,7 +52,7 @@ All of them are behind `AccessTokenGuard` and `ConfirmedEmailGuard`. A foreign o
 - **Change.** `PUT` replaces the values completely. Expense ↔ income freely: for an income the category is cleared, for an expense it is required. A transfer stays a transfer: the type does not change, there is no category. For an imported operation the calendar date changes and the time of day is kept; `sourceKey` never changes, so uploading again does not duplicate it.
 - **Duplicates with ignored keys.** Before: N identical rows against M saved ones add N−M. Now: M = saved + ignored with the same key. Deleting an imported operation and the answer "same" each add one key. Cancelling an import adds no keys: the same rows can be uploaded again.
 - **Match with a manual one (REQ-18).** For every new row `preview` looks for a free manual operation (`importId IS NULL`) of the same type and the same amount whose calendar date differs by no more than two days; transfers are not matched. One manual operation fits only one row: the assignment is greedy, from the nearest date. `preview` saves nothing.
-- **Confirming a match.** A row with `sameAsOperationId` is not saved, and its key is added to `IgnoredSourceKey`. The API checks the match again (an own manual operation, type, amount, ±2 days, once in the request); if it does not hold — 409, nothing saved. A row without `sameAsOperationId` that `preview` called a match is saved as different.
+- **Confirming a match.** A row with `sameAsOperationId` is not saved, and its key is added to `IgnoredSourceKey` together with the `manualOperationId` of that operation. Deleting the manual operation removes such a record, so the row is new again. The keys of deleted imported operations have no `manualOperationId` and stay for good. The API checks the match again (an own manual operation, type, amount, ±2 days, once in the request); if it does not hold — 409, nothing saved. A row without `sameAsOperationId` that `preview` called a match is saved as different.
 - **Category icon.** The set of keys is fixed and described in the backend DTO (an enum in `openapi.json`); an unknown key is 422. Responses with categories (`GET /categories`, the category in a month list row where it is already present) contain `icon` (`null` if none was chosen). The API does not allow changing the `icon` of an existing category.
 - **Deleting a category.** `moveTo` is an own category, different from the deleted one. In one transaction: the operations move, the remembered payee categories (`PayeeCategory`) that pointed to the deleted one move to `moveTo`, without `moveTo` they are deleted with the category, the category is deleted. If an operation added in parallel in this category fails on the foreign key — 409 "try again".
 - **New category.** The name is trimmed, 1–100 characters; a duplicate (regardless of case) is 409; the position is the next after the last.
@@ -63,6 +65,7 @@ All of them are behind `AccessTokenGuard` and `ConfirmedEmailGuard`. A foreign o
 - Migration: two `ALTER … DROP NOT NULL`, `ALTER TABLE "Category" ADD COLUMN "icon"` (optional), the table `IgnoredSourceKey`, the index on `lower(name)`. Existing data does not change.
 - New controllers with financial data have `@SensitiveData()`; amounts, descriptions and category names do not appear in the logs, neither in a body nor in an error text (INV-4). The log test covers the new routes.
 - Cancelling and deleting are one transaction each.
+- For decision 5: a separate migration adds `manualOperationId` and an index on it. Existing records keep `NULL`: nothing tells which operation they belonged to. The code of `delete-operation` does not change, the database removes the record. The frontend and the API contract do not change.
 
 ## 3. Frontend
 

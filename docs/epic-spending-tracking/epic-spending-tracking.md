@@ -98,7 +98,7 @@ A person records a month of spending from a statement without retyping each oper
 
 ## References
 
-- product — {project-root}/docs/product.md, sections "Хто що може" and "Фінансові функції: що робимо першим"
+- product — {project-root}/docs/product.md, sections "Who can do what" and "Financial features: what we do first"
 - statement layout — {project-root}/docs/epic-spending-tracking/privat-statement-format.md
 - API contract — {project-root}/../finora-backend/openapi.json
 

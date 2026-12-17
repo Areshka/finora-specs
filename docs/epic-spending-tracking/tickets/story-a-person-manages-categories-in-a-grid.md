@@ -9,41 +9,41 @@ after: [3]
 refined: true
 hitl: false
 risk: medium
-translated: false
+translated: true
 ---
 
-# Людина керує категоріями в сітці
+# A person manages categories in a grid
 
-## Опис
+## Description
 
-Сторінка категорій стає сіткою значків із назвами, а додавання й редагування переїжджають на окремі сторінки. Вигляд (кольори, шрифти, кнопки) лишається нашим. Нове порівняно зі сторі 2: наявну категорію можна змінити.
+The categories page becomes a grid of icons with names, and adding and editing move to separate pages. The look (colours, fonts, buttons) stays ours. New compared to story 2: an existing category can be changed.
 
-## Правила
+## Rules
 
-- **Сітка:** кожна категорія — круглий значок у її кольорі й назва під ним; на телефоні чотири в ряд. Порядок той самий, що й зараз. Окрема кнопка «+» веде на додавання.
-- **Додавання:** окрема сторінка з назвою, значком і кольором. Значок і колір можна не вибирати, тоді вони призначаються самі. Після збереження людина повертається до сітки.
-- **Редагування:** натиск на категорію відкриває її сторінку; можна змінити назву, значок і колір, зокрема у стартової категорії. Назва — 1–100 символів, без повторів незалежно від регістру. Операції й запам’ятовані отримувачі лишаються за категорією.
-- **Перейменована стартова категорія** далі пропонується під час імпорту виписки, як і раніше.
-- **Видалення:** лише зі сторінки редагування, з тими самими правилами, що й зараз (з операціями — спершу вибрати, куди їх перенести).
-- **Повернення без збереження** нічого не змінює.
+- **Grid:** each category is a round icon in its colour with the name under it; four in a row on a phone. The order is the same as now. A separate "+" button leads to adding.
+- **Adding:** a separate page with name, icon and colour. The icon and colour may be left unchosen, then they are assigned automatically. After saving, the person returns to the grid.
+- **Editing:** pressing a category opens its page; name, icon and colour can be changed, also for a starting category. The name is 1–100 characters, not repeated regardless of case. Operations and remembered payees stay with the category.
+- **A renamed starting category** is still suggested during statement import, as before.
+- **Deleting:** only from the editing page, by the same rules as now (with operations — first choose where to move them).
+- **Going back without saving** changes nothing.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Вхід | Очікування |
+| ID | Scenario | Input | Expected |
 |----|----------|------|------------|
-| REQ-07 | Нова категорія | Назва, значок, колір | У сітці, з ними |
-| REQ-07 | Лише назва | — | Значок за назвою, колір найменш ужитий |
-| REQ-07 | Назва вже є, порожня чи задовга | — | Пояснення біля поля, нічого не збережено |
-| CAT-1 | Зміна назви, значка, кольору | Нові значення | Видно в сітці, операціях і на дашборді |
-| CAT-1 | Назва іншої категорії | Будь-який регістр | Відмова |
-| CAT-1 | Та сама назва з іншим регістром | — | Збережено |
-| CAT-2 | Імпорт після перейменування «Продукти» | Рядок супермаркету | Пропонується перейменована |
-| REQ-08, REQ-09 | Видалення | Порожня; з операціями | Як у сторі 2; після видалення — сітка |
-| INV-1 | Другий акаунт | Адреса чужої категорії | «Не знайдено», нічого не змінено |
-| INV-2, INV-3 | Англійська, телефон | — | Перекладено; кожен значок і колір має назву для читача з екрана |
+| REQ-07 | A new category | Name, icon, colour | In the grid, with them |
+| REQ-07 | Name only | — | Icon by name, the least used colour |
+| REQ-07 | The name exists, is empty or too long | — | An explanation by the field, nothing saved |
+| CAT-1 | Change of name, icon, colour | New values | Visible in the grid, operations and dashboard |
+| CAT-1 | Another category's name | Any case | Refused |
+| CAT-1 | The same name in another case | — | Saved |
+| CAT-2 | Import after renaming «Продукти» (groceries) | A supermarket row | The renamed one is suggested |
+| REQ-08, REQ-09 | Deleting | Empty; with operations | As in story 2; after deleting — the grid |
+| INV-1 | A second account | The address of another's category | "Not found", nothing changed |
+| INV-2, INV-3 | English, phone | — | Translated; every icon and colour has a name for a screen reader |
 
-## Поза обсягом
+## Out of scope
 
-- Вкладки «Витрати / Дохід»: категорії є лише у витрат.
-- Планована сума на місяць: ліміти по категоріях поза обсягом епіку.
-- Зміна порядку категорій.
+- "Expenses / Income" tabs: only expenses have categories.
+- A planned amount per month: category limits are outside the epic.
+- Changing the order of categories.

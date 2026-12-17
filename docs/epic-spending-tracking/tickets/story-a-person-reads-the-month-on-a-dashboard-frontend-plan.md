@@ -1,12 +1,12 @@
 ---
-title: 'Фронтенд: дашборд, повернення, місяць доходу та пошук операцій'
+title: 'Frontend: dashboard, refunds, the month of an income and operation search'
 type: feature
 ticket: '3'
 repo: finora-frontend
 after: story-a-person-reads-the-month-on-a-dashboard-backend-plan.md
 created: '2026-12-16'
 status: built
-translated: false
+translated: true
 baseline_revision: '79a84ec'
 risk: medium
 context:
@@ -17,118 +17,118 @@ context:
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
-## Намір
+## Intent
 
-**Стосується:** REQ-02, REQ-21, REQ-22, REQ-24–REQ-30, INV-2, INV-3.
+**Traces:** REQ-02, REQ-21, REQ-22, REQ-24–REQ-30, INV-2, INV-3.
 
-**Проблема:** немає дашборда, позначки повернення, перенесення доходу й пошуку; головна сторінка не веде залогіненого далі.
+**Problem:** there is no dashboard, refund mark, moving of an income or search; the home page does not lead a signed-in person further.
 
-**Підхід:** за затвердженою архітектурою, з `openapi.json` бекенду. Читання на сервері в `page.tsx` без `useQuery`; зміни — `useMutation` і `router.refresh()`.
+**Approach:** per the approved architecture, from the backend's `openapi.json`. Reading on the server in `page.tsx` without `useQuery`; changes through `useMutation` and `router.refresh()`.
 
-## Межі
+## Boundaries
 
-**Завжди:** `'use client'` якомога нижче; усі тексти uk та en, назви категорій не перекладаються; на телефоні без горизонтальної прокрутки; знак і смуга не єдиний носій значення — суму видно текстом.
+**Always:** `'use client'` as low as possible; every text in uk and en, category names are not translated; no horizontal scroll on a phone; a sign and a bar are never the only carrier of meaning — the amount is visible as text.
 
-**Ніколи:** store; `useQuery` для читання; зміни API; `recharts` для діаграми; вміст головної для гостя; позначка повернення на перевірці імпорту.
+**Never:** a store; `useQuery` for reading; API changes; `recharts` for the chart; home page content for a guest; a refund mark on the import review.
 
-## Матриця випадків
+## Case matrix
 
-| ID | Сценарій | Очікуване |
+| ID | Scenario | Expected |
 |----|----------|-----------|
-| REQ-02 | `/` і вхід — залогінений; гість; непідтверджена пошта; `/en` | Дашборд; головна; підтвердження пошти; англійський дашборд |
-| INV-1 | Гість на `/dashboard` | Вхід |
-| REQ-21 | У формі доходу «Це повернення» з категорією / без; зняти | Позначка в списку; дашборд змінюється |
-| REQ-21 | Повернень більше за витрати | Суми зі знаком «−» на обох сторінках; рядок без смуги |
-| REQ-22 | «Зарахувати на місяць» | Перехід у вибраний місяць; позначка й справжня дата |
-| REQ-24 | Категорія, сума, частина назви; перезавантаження; «назад»; сторінка 2 | Умови збережені, список відповідає |
-| REQ-24 | Нічого не знайдено; «Скинути»; «від» > «до»; зміна місяця | Повідомлення; всі операції; пояснення біля поля; умови прибрані |
-| REQ-25–28 | Місяць із відомими сумами; без доходу | Підсумки, смуги й відсоток; відсотка немає |
-| REQ-29 | Поточний і минулий місяць | Ліміт є / немає |
-| REQ-30 | Два місяці з витратами | Обидві суми й різниця |
-| — | Порожній місяць | Нулі, підказка з переходом до імпорту й ручного внесення |
-| INV-2, INV-3 | Англійська, вузький екран | Перекладено, без горизонтальної прокрутки |
+| REQ-02 | `/` and sign-in — signed in; guest; unconfirmed email; `/en` | Dashboard; home page; email confirmation; English dashboard |
+| INV-1 | A guest on `/dashboard` | Sign-in |
+| REQ-21 | "This is a refund" in the income form, with a category / without; remove it | Mark in the list; the dashboard changes |
+| REQ-21 | Refunds exceed expenses | Amounts with a "−" sign on both pages; a row without a bar |
+| REQ-22 | "Count in month" | Navigation to the chosen month; the mark and the real date |
+| REQ-24 | Category, amount, part of the name; reload; "back"; page 2 | Conditions kept, the list matches |
+| REQ-24 | Nothing found; "Reset"; "from" > "to"; change of month | A message; all operations; an explanation by the field; conditions removed |
+| REQ-25–28 | A month with known sums; without income | Totals, bars and percentage; no percentage |
+| REQ-29 | The current and a past month | There is a limit / there is none |
+| REQ-30 | Two months with expenses | Both amounts and the difference |
+| — | An empty month | Zeros, a hint leading to import and manual entry |
+| INV-2, INV-3 | English, a narrow screen | Translated, no horizontal scroll |
 
 </frozen-after-approval>
 
 ## Code Map
 
-Фронтенд `../finora-frontend`, нова гілка від `origin/develop` (`next-env.d.ts` змінений власником — не чіпати):
+Frontend `../finora-frontend`, a new branch from `origin/develop` (`next-env.d.ts` is changed by the owner — do not touch):
 
-- `src/shared/services/api/api-types.ts` — лише `pnpm generate:api-types`
-- `app/[locale]/(app)/(finance)/dashboard/{page,loading}.tsx`; `operations/page.tsx` — фільтри з адреси
+- `src/shared/services/api/api-types.ts` — `pnpm generate:api-types` only
+- `app/[locale]/(app)/(finance)/dashboard/{page,loading}.tsx`; `operations/page.tsx` — filters from the address
 - `proxy.ts`; `src/widgets/layouts/main/config/navigation.ts`
-- `src/entities/dashboard` (нове); `src/entities/operation` — `operations-query.ts`, `api.ts`
-- `src/features/` — `switch-month` (з `views/operations/ui/month-switcher.tsx`), `filter-operations` (нові); `manage-operation`
-- `src/shared/components/common/` — спільний стан очікування переходу (з `operations-pending.tsx`)
+- `src/entities/dashboard` (new); `src/entities/operation` — `operations-query.ts`, `api.ts`
+- `src/features/` — `switch-month` (from `views/operations/ui/month-switcher.tsx`), `filter-operations` (new); `manage-operation`
+- `src/shared/components/common/` — a shared pending state of a transition (from `operations-pending.tsx`)
 - `src/views/{dashboard,operations}`
-- `src/application/locales/`; `e2e/tests/dashboard.spec.ts`; наявні e2e, що чекають `/` після входу
-- навички `fe-architecture`, `fe-api`, `fe-forms`, `fe-intl`, `fe-ui-styling`
+- `src/application/locales/`; `e2e/tests/dashboard.spec.ts`; existing e2e that expect `/` after sign-in
+- skills `fe-architecture`, `fe-api`, `fe-forms`, `fe-intl`, `fe-ui-styling`
 
-## Завдання
+## Tasks
 
-- [x] `pnpm generate:api-types`; типи й виклики в `entities`
-- [x] Київський поточний місяць замість часу сервера в `parseOperationsSearchParams`
-- [x] Перемикач місяця й стан очікування нижче `views`; шлях — рядковий проп (функцію із серверного компонента передати не можна)
-- [x] `views/dashboard`: підсумки, відсоток, денний ліміт, порівняння, смуги категорій, порожній стан
-- [x] `proxy.ts` і навігація: `/` → `/dashboard`, `/dashboard` захищений, «Дашборд» перший
-- [x] `features/manage-operation`: «Це повернення», категорія, «Зарахувати на місяць»; тіло запиту з новими полями; перехід у місяць, де операція рахується; опис понад 500 символів не блокує збереження, якщо не змінений
-- [x] `views/operations`: позначки «Повернення», «Зараховано на …»; прибрати `Math.abs` від витрат
-- [x] `features/filter-operations`: поля, затримка для тексту, адреса, «Скинути», кількість знайдених, порожній результат
-- [x] `locales` (uk та en)
-- [x] e2e: рядки матриці, дві мови, телефон; наявні сценарії проходять
+- [x] `pnpm generate:api-types`; types and calls in `entities`
+- [x] The current month in Kyiv instead of server time in `parseOperationsSearchParams`
+- [x] The month switcher and pending state below `views`; the path is a string prop (a function cannot be passed from a server component)
+- [x] `views/dashboard`: totals, percentage, daily limit, comparison, category bars, empty state
+- [x] `proxy.ts` and navigation: `/` → `/dashboard`, `/dashboard` protected, "Dashboard" first
+- [x] `features/manage-operation`: "This is a refund", category, "Count in month"; request body with the new fields; navigation to the month the operation counts in; a description over 500 characters does not block saving if unchanged
+- [x] `views/operations`: marks "Refund", "Counted in …"; remove `Math.abs` of expenses
+- [x] `features/filter-operations`: fields, delay for text, address, "Reset", number found, empty result
+- [x] `locales` (uk and en)
+- [x] e2e: the matrix rows, two languages, phone; existing scenarios pass
 
-**Критерії приймання:**
+**Acceptance criteria:**
 - REQ-02: WHEN a signed-in person opens the home page, the web app shall show the dashboard.
 - REQ-24: WHEN a person searches or filters, the web app shall list only matching operations and keep the conditions after a reload.
 - REQ-26: The web app shall show the month's expenses by category with a bar and the amount as text.
 - INV-3: WHILE the screen is phone-sized, the dashboard, filters and form shall work without horizontal page scroll.
 
-## Перевірка
+## Verification
 
-- `pnpm typecheck && pnpm lint && pnpm test:ci && pnpm build && pnpm e2e` — проходить, крім відомих давніх падінь на mobile-chrome (language, recovery, sign-in). Якщо порти зайняті — у копії репозиторіїв на тимчасових контейнерах.
+- `pnpm typecheck && pnpm lint && pnpm test:ci && pnpm build && pnpm e2e` — passes, except the known old failures on mobile-chrome (language, recovery, sign-in). If the ports are taken, run in a copy of the repositories on temporary containers.
 
 ## Implementation Notes (2026-12-16)
 
-- Гілка `feat/month-dashboard` від `develop` `79a84ec`, не закомічено.
-- `LogoutButton` і посилання на профіль між `md` і `lg` лише з іконками: з п'ятим пунктом меню підпис «Мій профіль» переносився на два рядки (назва лишається для екранних читачів).
-- `Link` із дизайн-системи не рендериться в серверному компоненті, тож на дашборді `LinkBase` з `linkStyles`.
-- Порожні умови пошуку не передаються в API: `querySerializer` пише кожен отриманий ключ, і бекенд відповідав 422.
-- Виправлено за дорогою: незмінений опис понад 500 символів більше не блокує збереження.
-- e2e: новий `dashboard.spec.ts`; у наявних тестах вхід веде на `/dashboard`, а перевірки списків вибору звужено до потрібного (на сторінці операцій тепер є свій вибір категорії).
+- Branch `feat/month-dashboard` from `develop` `79a84ec`, not committed.
+- `LogoutButton` and the profile link between `md` and `lg` show icons only: with a fifth menu item the label "My profile" wrapped onto two lines (the name stays for screen readers).
+- The design system's `Link` does not render in a server component, so the dashboard uses `LinkBase` with `linkStyles`.
+- Empty search conditions are not sent to the API: `querySerializer` writes every key it gets, and the backend answered 422.
+- Fixed on the way: an unchanged description over 500 characters no longer blocks saving.
+- e2e: a new `dashboard.spec.ts`; in existing tests sign-in leads to `/dashboard`, and checks of choice lists are narrowed to the right one (the operations page now has its own category choice).
 
-**Перевірки:** typecheck, lint (0 помилок, 2 давні попередження), test:ci (33/33), build — проходять. e2e на системному Chrome (chromium, mobile-chrome) проти бекенду гілки на тимчасових контейнерах: `dashboard.spec.ts` проходить; у повному прогоні 115 пройшли, 24 пропущені, 5 впали:
+**Checks:** typecheck, lint (0 errors, 2 old warnings), test:ci (33/33), build — pass. e2e on system Chrome (chromium, mobile-chrome) against the branch backend on temporary containers: `dashboard.spec.ts` passes; in the full run 115 passed, 24 skipped, 5 failed:
 
-- mobile-chrome `language`, `recovery`, `sign-in` (REQ-11, 16) — відомі давні;
-- `sign-in` (REQ-14, 15) на chromium і mobile-chrome — падає так само на чистому `origin/develop`.
+- mobile-chrome `language`, `recovery`, `sign-in` (REQ-11, 16) — known old ones;
+- `sign-in` (REQ-14, 15) on chromium and mobile-chrome — fails the same way on a clean `origin/develop`.
 
-Після повного прогону додано два тести в `dashboard.spec.ts` (друга сторінка й «назад», зняття повернення); прогнано лише цей файл.
+After the full run two tests were added to `dashboard.spec.ts` (second page and "back", removing a refund); only that file was run.
 
-**Не перевірено:** firefox, webkit, mobile-safari (браузери потрібної версії не встановлені); пропущені тести, зокрема змінені очікування в `google.spec.ts`; незалежного рев'ю коду не було.
+**Not checked:** firefox, webkit, mobile-safari (browsers of the needed version are not installed); skipped tests, including the changed expectations in `google.spec.ts`; there was no independent code review.
 
 ## Code Review
 
 ### 2026-12-16
 
-Обидва репозиторії разом: 3 потребують рішення, 5 виправлень, 0 відкладено, 7 відхилено.
+Both repositories together: 3 need a decision, 5 patches, 0 deferred, 7 rejected.
 
-- [x] [Review][Decision] Хибна сума в полі мовчки блокує пошук і категорію. Варіанти: (а) застосовувати правильні умови без хибної межі; (б) лишити. Вирішено: (а), зроблено; хибна межа лишає попереднє значення, як вимагає історія.
-- [ ] [Review][Decision] Рішення 9: налаштування логів прод-проксі немає в жодному репозиторії — це дія власника до релізу.
-- [x] [Review][Patch] Таймер пошуку не скасовується «Скинути», зміною місяця чи сторінки й повертає старі умови або місяць [src/features/filter-operations/model/use-filters.ts]
-- [x] [Review][Patch] Виправлена вручну адреса (неправильний UUID, `%00`) дає сторінку помилки [src/entities/operation/lib/operations-query.ts]
-- [x] [Review][Patch] Повідомлення про помилку з `response.url` може записати текст пошуку в лог веб-сервера (INV-4) [src/shared/services/api/middleware.ts]
-- [x] [Review][Patch] Бракує перевірок: `/` з непідтвердженою поштою, різниця при від'ємних витратах, тіло форми, довгий опис, хибна адреса й київський місяць, перенаправлення за останню сторінку з фільтрами, перемикання місяця на дашборді, дії під час набору [e2e, vitest]
-- [x] [Review][Patch] Дрібне: кома в полі суми замінюється на крапку; `toContainText('3')` нічого не доводить; зайвий експорт `toMonth`
+- [x] [Review][Decision] A wrong amount in a field silently blocks search and category. Options: (a) apply the valid conditions without the wrong bound; (b) leave as is. Decided: (a), done; a wrong bound keeps the previous value, as the story requires.
+- [ ] [Review][Decision] Decision 9: the production proxy log settings are in neither repository — the owner's action before release.
+- [x] [Review][Patch] The search timer is not cancelled by "Reset" or a change of month or page and brings back the old conditions or month [src/features/filter-operations/model/use-filters.ts]
+- [x] [Review][Patch] An address edited by hand (a wrong UUID, `%00`) gives an error page [src/entities/operation/lib/operations-query.ts]
+- [x] [Review][Patch] An error message with `response.url` can write the search text into the web server log (INV-4) [src/shared/services/api/middleware.ts]
+- [x] [Review][Patch] Missing checks: `/` with an unconfirmed email, the difference with negative expenses, the form body, a long description, a wrong address and the Kyiv month, redirect past the last page with filters, switching the month on the dashboard, actions while typing [e2e, vitest]
+- [x] [Review][Patch] Minor: a comma in the amount field is replaced with a dot; `toContainText('3')` proves nothing; a needless export `toMonth`
 
-**Відхилено:**
-- Порожня дата ламає вибір місяця — неправда: календар `required`, дата завжди є.
-- `logging.fetches.fullUrl` пише пошук у логи — неправда: лише dev-сервер; Sentry чи аналітики у веб-застосунку немає.
-- Місяць лише з переказами без підказки — неправда: історія говорить про місяць без операцій.
-- «Count in month» не прив'язаний до полів — дрібне; виправлення змінює API спільного компонента.
-- «Додати операцію» з порожнього дашборда не відкриває форму за той місяць — дрібне; історія вимагає лише переходу.
-- Видалена між двома читаннями категорія підписана як «Повернення без категорії» — дрібне, лише гонка.
+**Rejected:**
+- An empty date breaks the month choice — not true: the calendar is `required`, there is always a date.
+- `logging.fetches.fullUrl` writes the search to logs — not true: dev server only; the web app has no Sentry or analytics.
+- A month with transfers only has no hint — not true: the story speaks of a month without operations.
+- "Count in month" is not tied to the fields — minor; fixing it changes the API of a shared component.
+- "Add an operation" on an empty dashboard does not open the form for that month — minor; the story requires only the navigation.
+- A category deleted between two reads is labelled "Refunds without a category" — minor, a race only.
 
-**Після виправлень:** typecheck, lint, test:ci (41/41), build — проходять; e2e на Chrome (chromium, mobile-chrome) — 124 пройшли, 24 пропущені, 5 давніх падінь.
+**After the patches:** typecheck, lint, test:ci (41/41), build — pass; e2e on Chrome (chromium, mobile-chrome) — 124 passed, 24 skipped, 5 old failures.
 
-**Кольори й діаграми (2026-12-16, на прохання власника):** кольорові картки, кругова діаграма, смуги кольору категорії; `getCategoryColor` бере номер із API на дашборді, в операціях і категоріях. e2e на Chrome: 125 пройшли, 24 пропущені, 5 давніх падінь.
-Форма додавання категорії має вибір кольору (18 кружків, необов’язковий).
-Перемикач місяця замінено двома списками, місяць і рік (вибір власника).
+**Colours and charts (2026-12-16, at the owner's request):** coloured cards, a pie chart, bars in category colours; `getCategoryColor` takes the number from the API on the dashboard, in operations and categories. e2e on Chrome: 125 passed, 24 skipped, 5 old failures.
+The add-category form has a colour choice (18 circles, optional).
+The month switcher is replaced with two lists, month and year (the owner's choice).
