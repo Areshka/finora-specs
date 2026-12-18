@@ -1,30 +1,30 @@
 ---
 type: architecture
 story: story-a-person-learns-to-use-finora
-translated: false
+translated: true
 ---
 
-# Архітектура: інструкція користувача
+# Architecture: the user guide
 
-## Спільне
+## Shared
 
-- Дані: немає. Жодного запиту до бекенду, жодних змін у БД чи `openapi.json`.
-- Сторінка публічна й статична: готується під час збірки для обох мов (SSG), без ISR, бо вміст змінюється лише разом із кодом.
-- Адреса: `/guide` (з префіксом мови, як решта сторінок).
-- Скріншоти — файли в `public/static/guide/<мова>/<назва>.jpg` (або `.webp`), додаються в репозиторій фронтенду.
+- Data: none. No request to the backend, no change to the database or `openapi.json`.
+- The page is public and static: it is prepared at build time for both languages (SSG), without ISR, because the content changes only together with the code.
+- Address: `/guide` (with the language prefix, like the other pages).
+- The screenshots are files in `src/shared/assets/guide/<language>/<name>.jpg`, added to the frontend repository and imported statically, so their names are hashed and their size is read from the file.
 
-## Бекенд
+## Backend
 
-Не змінюється.
+Unchanged.
 
-## Фронтенд
+## Frontend
 
-- **Вигляд:** новий слайс `views/guide` (`GuidePage`) із розділами; маршрут `app/[locale]/(app)/guide/page.tsx`, який тільки віддає цей вигляд і метадані.
-- **Серверні дані та кеш:** немає, ні react-query, ні fetch.
-- **Локальний стан:** лише розгортання змісту на телефоні; без стору. Стан — звичайний `useState` у маленькому клієнтському компоненті; решта сторінки серверна.
-- **Адреса:** якір розділу (`#import`), без query.
-- **Вартість рендеру:** понад 9 розділів зі статичним текстом; зображення через `next/image` із розмірами й `loading="lazy"` нижче першого екрана, щоб не збільшити CLS.
-- **Тексти:** усі через react-intl, ключі `guide.*`; довгі абзаци — окремі повідомлення, без складання з шматків.
-- **Вигляд за `fe-architecture`:** шар `views`; шапка й футер змінюються у `widgets/layouts/main`; посилання з головної — у `views/home`.
-- **Метадані:** title, description, canonical, alternates — тим самим способом, що й на головній; запис у sitemap.
-- **A11y:** розділи — `section` із `aria-labelledby`; зміст — `nav` з `aria-label`; кожне зображення має alt.
+- **View:** a new slice `views/guide` with the sections; the route `app/[locale]/(app)/(main)/guide/page.tsx` only returns this view and the metadata.
+- **Server data and cache:** none, neither react-query nor fetch.
+- **Local state:** only expanding the contents on a phone; no store. The state is a plain `useState` in a small client component; the rest of the page is on the server.
+- **Address:** a section anchor (`#import`), no query.
+- **Rendering cost:** more than 9 sections of static text; images through `next/image` with sizes and `loading="lazy"` below the first screen so that CLS does not grow.
+- **Texts:** all through react-intl, keys `guide.*`; long paragraphs are separate messages, not built from pieces.
+- **Fit with `fe-architecture`:** the `views` layer; the header and footer change in `widgets/layouts/main`; the link from the home page goes in `views/home`.
+- **Metadata:** title, description, canonical, alternates — the same way as on the home page; an entry in the sitemap.
+- **A11y:** sections are a `section` with `aria-labelledby`; the contents are a `nav` with `aria-label`; every image has alt.
