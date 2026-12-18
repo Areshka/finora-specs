@@ -1,39 +1,39 @@
 ---
 type: architecture
 story: story-codes-arrive-by-email-in-production
-translated: false
+translated: true
 ---
 
-# Архітектура: відправка листів через Brevo
+# Architecture: sending emails through Brevo
 
-## Спільне
+## Shared
 
-- **Дані:** без змін у БД й `openapi.json`. Структура листів (тема, html, текст) лишається в шаблоні `verification-code.template.ts`.
-- **Сервіс:** Brevo, `POST https://api.brevo.com/v3/smtp/email`, заголовок `api-key`, тіло: `sender {email, name}`, `to [{email}]`, `subject`, `textContent`. Відповідь 2xx — успіх. Brevo приймає в одному запиті один тип тіла (html, текст або шаблон); наші шаблони листів текстові, тому надсилаємо `textContent`.
-- **Відправник:** рядок `MAIL_FROM` формату `Ім'я <адреса>` розбирається на `name` і `email`; адреса має бути підтверджена в Brevo.
-- **Налаштування оточення:**
-  - `MAIL_PROVIDER` — `smtp` (за замовчуванням) або `brevo`;
-  - `BREVO_API_KEY` — обов'язковий, коли `MAIL_PROVIDER=brevo`;
-  - `BREVO_API_URL` — за замовчуванням `https://api.brevo.com`; інша адреса дозволена лише локальна (`localhost`), для підробного Brevo в тестах;
-  - наявні `SMTP_*` і `MAIL_FROM` лишаються; `SMTP_*` потрібні лише для `smtp`.
-- **Обмеження сервісу:** безкоштовний тариф Brevo має добовий ліміт; перевищення дає відповідь 4xx — це звичайна невдача відправки.
-- **Таймаут:** 10 секунд на весь запит (людина чекає відповіді, як і зараз із SMTP).
+- **Data:** no change to the database or `openapi.json`. The structure of the emails (subject, text) stays in the template `verification-code.template.ts`.
+- **Service:** Brevo, `POST https://api.brevo.com/v3/smtp/email`, header `api-key`, body: `sender {email, name}`, `to [{email}]`, `subject`, `textContent`. A 2xx answer is success. Brevo accepts one body type per request (html, text or template); our email templates are plain text, so we send `textContent`.
+- **Sender:** the `MAIL_FROM` string, in the form `Name <address>`, is split into `name` and `email`; the address must be confirmed in Brevo.
+- **Environment settings:**
+  - `MAIL_PROVIDER` — `smtp` (the default) or `brevo`;
+  - `BREVO_API_KEY` — required when `MAIL_PROVIDER=brevo`;
+  - `BREVO_API_URL` — `https://api.brevo.com` by default; another address is allowed only on this machine (`localhost`), for a fake Brevo in the tests;
+  - the existing `SMTP_*` and `MAIL_FROM` stay; `SMTP_*` are needed only for `smtp`.
+- **Service limit:** Brevo's free plan has a daily limit; going over it gives a 4xx answer, which is an ordinary send failure.
+- **Timeout:** 10 seconds for the whole request (a person is waiting for the answer, as with SMTP now).
 
-## Бекенд
+## Backend
 
-- **Модулі:** `infrastructure/mail`. Тепер `MailService` сам створює SMTP-транспорт. Змінюємо так: виділяємо інтерфейс «відправити лист» і дві реалізації, `SmtpMailTransport` (поточна, nodemailer) і `BrevoMailTransport` (HTTPS-запит). `MailService.sendCode` складає лист із шаблону й викликає вибраний транспорт; вибір робить фабрика в модулі за `MAIL_PROVIDER`.
-- **HTTP-клієнт:** вбудований `fetch` Node (залежностей не додаємо), `AbortSignal.timeout(10_000)`.
-- **Валідація env:** схема `env.config.ts` отримує `MAIL_PROVIDER` і `BREVO_API_KEY`; правило «ключ обов'язковий для brevo» перевіряється при старті (бекенд падає з повідомленням, яке ім'я бракує).
-- **Транзакції:** не змінюються. Існуюча логіка в `VerificationEmailService`: код видається, лист шлеться, при помилці код скасовується (`release`) і повертається `failed`; нічого з цього не чіпаємо.
-- **Помилки:** будь-яка не-2xx відповідь, мережева помилка й таймаут перетворюються на помилку транспорту, яку вже обробляє `VerificationEmailService`. Повторів немає.
-- **Логи (INV-1):** логується лише факт невдачі, `purpose`, `userId` і числовий код стану (або `ETIMEDOUT`/`ECONNREFUSED`). Не логуємо ключ, адресу одержувача, код із листа й тіло відповіді Brevo.
-- **Пам'ять:** розмір запиту — кілька КБ; нічого не накопичується.
-- **Тести:** модульні тести `BrevoMailTransport` (успіх, 401, 400, 429, таймаут, мережева помилка; перевірка, що в логах немає ключа/адреси) з підміною `fetch`; наявні тести `SmtpMailTransport` і `VerificationEmailService` проходять без змін.
+- **Modules:** `infrastructure/mail`. Until now `MailService` created the SMTP transport itself. We change it: an interface "send an email" with two implementations, `SmtpMailTransport` (the current one, nodemailer) and `BrevoMailTransport` (an HTTPS request). `MailService.sendCode` composes the email from the template and calls the chosen transport; the module's factory chooses by `MAIL_PROVIDER`.
+- **HTTP client:** Node's built-in `fetch` (no new dependencies), `AbortSignal.timeout(10_000)`.
+- **Env validation:** the `env.config.ts` schema gets `MAIL_PROVIDER` and `BREVO_API_KEY`; the rule "the key is required for brevo" is checked at startup (the backend fails, naming the missing variable).
+- **Transactions:** unchanged. The existing logic in `VerificationEmailService`: the code is issued, the email is sent, on failure the code is released and `failed` is returned; none of that is touched.
+- **Errors:** any non-2xx answer, network error or timeout becomes a transport error that `VerificationEmailService` already handles. No retries.
+- **Logs (INV-1):** only the fact of the failure, `purpose`, `userId` and a numeric status code (or `ETIMEDOUT`/`ECONNREFUSED`) are logged. We do not log the key, the recipient's address, the code from the email or the body of Brevo's answer.
+- **Memory:** a request is a few KB; nothing accumulates.
+- **Tests:** API tests of the built app with a fake Brevo on this machine (success, 400, 401, 429, 500, timeout, unreachable service, startup without a key; a check that the logs hold no key, address or code); the existing SMTP tests and `VerificationEmailService` pass unchanged.
 
-## Фронтенд
+## Frontend
 
-Не змінюється. Повідомлення про помилку відправки вже існує.
+Unchanged. The send-failure message already exists.
 
-## Розгортання
+## Deployment
 
-Налаштування на Railway робить власник за списком у розділі «Перевірка власником вручну» історії. `.env.example` у бекенді отримує нові змінні з коментарями; локальний `.env` лишається на SMTP/Mailpit.
+The owner sets up Railway from the list in the story's section "Checked by the owner by hand". `.env.example` in the backend gets the new variables with comments; a local `.env` stays on SMTP/Mailpit.

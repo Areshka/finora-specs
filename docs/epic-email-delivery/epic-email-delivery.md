@@ -1,29 +1,29 @@
 ---
 type: epic
-title: "Доставка листів"
+title: "Email delivery"
 invariants: ["INV-1"]
 sources: ["{project-root}/docs/product.md"]
 after: []
 refined: false
 risk: medium
-translated: false
+translated: true
 ---
 
-# Доставка листів
+# Email delivery
 
-## Опис
+## Description
 
-Finora надсилає людині лист із кодом: підтвердження пошти при реєстрації й відновлення пароля. Локально листи йдуть у Mailpit через SMTP. На продакшні хостинг бекенду (Railway, тариф Hobby) закриває вихідний SMTP, тому код до людини не доходить (помилка `ETIMEDOUT`). Потрібен спосіб відправки, що працює по HTTPS і не вимагає власного домену.
+Finora emails a person a code: to confirm the email at sign-up and to recover a password. Locally the emails go to Mailpit over SMTP. In production the backend host (Railway, Hobby plan) closes outgoing SMTP, so the code never reaches the person (error `ETIMEDOUT`). Finora needs a way to send that works over HTTPS and does not require its own domain.
 
-## Результат
+## Outcome
 
-На продакшні людина отримує лист із кодом на свою пошту без власного домену й без платного тарифу хостингу; локальна розробка не змінюється.
+In production a person receives the code email at their address, without a domain of our own and without a paid hosting plan; local development does not change.
 
-## Інваріанти
+## Invariants
 
-- **INV-1 — Без секретів у логах:** ключ доступу до поштового сервісу, коди й адреси одержувачів не потрапляють у логи.
+- **INV-1 — No secrets in logs:** the key to the mail service, the codes and the recipients' addresses do not reach the logs.
 
-## Поза межами
+## Out of scope
 
-- Власний домен, SPF/DKIM/DMARC: з'являться, коли буде домен; тоді змінюється лише адреса відправника й налаштування в сервісі.
-- Обробка відскоків і скарг (webhooks), шаблони листів у кабінеті сервісу, листи-розсилки.
+- A domain of our own, SPF/DKIM/DMARC: they come when there is a domain; then only the sender address and the service settings change.
+- Handling bounces and complaints (webhooks), email templates in the service dashboard, bulk mailings.
