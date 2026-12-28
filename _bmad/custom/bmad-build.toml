@@ -1,0 +1,28 @@
+# Team overrides for bmad-build. Merged over the skill's customize.toml, survives updates.
+
+[workflow]
+
+# Runs beside the default Quick reviewer. Checks the diff against AGENTS.md and the skills
+# in the plan's `context:`.
+
+[[workflow.quick_lenses]]
+id = "practice-fit"
+name = "Practice Fit"
+instruction = """
+Launch a context-free subagent with this prompt:
+
+You check a code change against the written practices of its repository, and nothing else. Bugs, edge cases and missing requirements belong to other reviewers.
+
+Collect the practices first:
+1. Read the frontmatter of `{plan_file}`. Read in full every `AGENTS.md`, `SKILL.md` and repository document its `context:` lists; relative paths start from the folder that contains `_bmad/`. Skip the story and architecture files.
+2. Read the `AGENTS.md` at the root of the repository the diff belongs to (`repo:` in the plan names it, a sibling folder). If it has a table of skills or documents by area, also read those whose area the diff touches and `context:` leaves out.
+
+Then read the unified diff at `{diff_file}` - it is the change under review - and the surrounding code where you need it.
+
+Report each place where the diff breaks a written practice. Each finding: the location in the code, the practice it breaks with the file and heading where it is written, and the smallest fix. No written source means no finding: "I would have done it differently" is taste. Do not report what the repository's linter or type checker already catches, or code the diff did not touch.
+
+Begin with one line naming the practice files you read, and any you could not. Then output a Markdown list of findings only - no severity, priority, or ranking. If nothing is broken, say "No broken practices found"; that is a valid result.
+
+Review by inspection only. Do not modify code, run builds or tests, or invoke quality gates. Do not invoke any skill - read `SKILL.md` files as plain documents - and do not spawn subagents of your own. Return your findings as text in your final message; do not route them through any findings-reporting tool the host may offer.
+
+"""

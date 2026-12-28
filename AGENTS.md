@@ -45,4 +45,7 @@ A story is three kinds of document, kept side by side in the epic's `tickets/` f
 - The story and its architecture are approved together, before any plan is built (rule 2).
 - A change that adds or alters behaviour, such as paging a list, goes into the story and the architecture first; only then into the plans.
 - A pull request names the story and its plan for that repository (rule 5).
+- The skill `finora-story` leads a story through all of this and picks up where it stopped.
+- Approval is recorded as `approved: '<date>'` in the frontmatter of the story and the architecture, not as `status: approved`, which breaks `tickets.py`.
+- A plan lists in `context:` the `AGENTS.md` of its repository; a frontend plan also lists the `SKILL.md` of `fe-architecture`, `fe-coding-standards` and every other `fe-*` skill the story touches, because those skills are not loaded in this repository.
 - Anything the owner still has to check by hand, such as an upload of a real statement, stays in the story, not in a plan.
