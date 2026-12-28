@@ -32,10 +32,13 @@ Planning and builds are started from an agent session in `finora-specs`. `bmad-b
 |---|---|
 | `/bmad help` | it is unclear what comes next |
 | `/bmad-agent-po` | a new epic, slicing into stories, refining a story, status, changed requirements |
+| `/finora-story` | the whole cycle of one story, or continuing it: story, architecture, backend, frontend, joint check |
 | `/bmad-build` | a plan for a repository, implementation, review |
 | `/bmad-code-review` | a separate review of changes |
 | `/bmad-qa-generate-e2e-tests` | adding API and e2e tests for something that already works |
 | `/bmad-retrospective` | wrapping up a finished epic |
+
+Our settings on top of BMad are in `_bmad/custom/` and survive its updates. `bmad-build.toml` adds a second reviewer that checks the diff against `AGENTS.md` and the skills of the repository.
 
 The active epic is recorded in `_bmad/custom/config.user.toml` (a local file, not in git).
 
@@ -91,7 +94,7 @@ We write the story, then its architecture (parts: shared, backend, frontend). **
 1. investigates the code and writes `<story>-backend-plan.md`;
 2. asks the questions it cannot answer itself;
 3. waits for the plan to be approved;
-4. implements, runs the checks, has several independent reviewers review the change and fixes what they find.
+4. implements, runs the checks, has two independent reviewers review the change and fixes what they find.
 
 After a change to DTOs or routes the contract is updated (`pnpm generate:openapi`).
 
@@ -121,12 +124,13 @@ Whatever only the owner can check (for example, a real bank statement) is writte
 
 | Status in frontmatter | Meaning |
 |---|---|
-| `approved` | the story or architecture is approved |
 | `draft` | the plan is being written |
 | `ready-for-dev` | the plan is approved |
 | `in-progress`, `in-review` | implementation or review is under way |
 | `built` | implemented and reviewed |
 | `done` | finished |
 | `blocked`, `dropped` | stopped or cancelled |
+
+Approval of a story and its architecture is a date in their frontmatter, `approved: '<date>'`, not a status. `checked: '<date>'` in the story means the owner accepted the result.
 
 If behaviour changes during the work, we update the story and architecture first, and only then the plans.
